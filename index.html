@@ -146,9 +146,14 @@
 
     .modes {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      font-size: 12.5px;
     }
 
     .mode-btn.active {
@@ -197,7 +202,13 @@
       font-family: 'Instrument Serif', Georgia, serif;
       font-size: 38px;
       line-height: 1.1;
-      margin: 4px 0 10px;
+      margin: 4px 0 8px;
+    }
+
+    .synonyms-en {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
     .options {
@@ -273,6 +284,7 @@
     .hidden { display: none; }
 
     @media (max-width: 540px) {
+      .modes { grid-template-columns: repeat(2, 1fr); }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .target-word { font-size: 32px; }
     }
@@ -317,6 +329,7 @@
         <button class="mode-btn active" data-mode="speed" type="button">Speed Match</button>
         <button class="mode-btn" data-mode="paraphrase" type="button">Paraphrase</button>
         <button class="mode-btn" data-mode="synonyms" type="button">Synonyms</button>
+        <button class="mode-btn" data-mode="odd_one_out" type="button">Odd One Out</button>
       </div>
 
       <div class="passage-box">
@@ -333,6 +346,7 @@
           <span style="font-size: 12px; color: var(--muted);" id="modeLabel">Speed Match</span>
         </div>
         <div class="target-word" id="targetWord">—</div>
+        <div id="synonymsHint" class="synonyms-en hidden"></div>
         <div id="promptHint" style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;"></div>
         <div class="options" id="optionsBox"></div>
         <div class="toast" id="toast"></div>
@@ -373,9 +387,8 @@
   </div>
 
   <script>
-    // O'zingizning Apps Script Web App URL manzilini shu yerga qo'ying:
     const API_URL = "https://script.google.com/macros/s/AKfycbwRSIqUMcdULnSlL6cGvnL9o3oSJrKN8kot_Eo-HADyIhyUhBusUGvZJaAMtfjFQn26/exec";
-    const ADMIN_CODE = "LEXICON_ADMIN"; // Code/index'dagi kodingiz bilan moslang
+    const ADMIN_CODE = "LEXICON_ADMIN";
 
     const FALLBACK_PASSAGE = {
       day: "default",
@@ -384,18 +397,18 @@
     };
 
     const FALLBACK_WORDS = [
-      { word: "corroborate", pos: "verb", meaning_uz: "tasdiqlamoq", synonym_en: "confirm", paraphrase: "Independent reports ____ the initial findings.", example: "" },
-      { word: "mitigate", pos: "verb", meaning_uz: "yumshatmoq", synonym_en: "alleviate", paraphrase: "Trees help ____ urban heat.", example: "" },
-      { word: "exacerbate", pos: "verb", meaning_uz: "yanada kuchaytirmoq", synonym_en: "worsen", paraphrase: "Delaying repairs will ____ the fault.", example: "" },
-      { word: "foster", pos: "verb", meaning_uz: "rag‘batlantirmoq", synonym_en: "encourage", paraphrase: "Seminars ____ critical inquiry.", example: "" },
-      { word: "ambiguous", pos: "adj", meaning_uz: "noaniq", synonym_en: "unclear", paraphrase: "The clause remained ____ to both parties.", example: "" },
-      { word: "pragmatic", pos: "adj", meaning_uz: "amaliy", synonym_en: "practical", paraphrase: "They adopted a ____ timetable.", example: "" },
-      { word: "scrutinize", pos: "verb", meaning_uz: "sinchkovlik bilan tekshirmoq", synonym_en: "examine", paraphrase: "Auditors ____ every invoice.", example: "" },
-      { word: "coherent", pos: "adj", meaning_uz: "izchil", synonym_en: "logical", paraphrase: "Her essay presented a ____ argument.", example: "" },
-      { word: "deteriorate", pos: "verb", meaning_uz: "yomonlashmoq", synonym_en: "decline", paraphrase: "Road surfaces ____ rapidly in frost.", example: "" },
-      { word: "allocate", pos: "verb", meaning_uz: "taqsimlamoq", synonym_en: "assign", paraphrase: "Funds were ____ to lab equipment.", example: "" },
-      { word: "ubiquitous", pos: "adj", meaning_uz: "keng tarqalgan", synonym_en: "omnipresent", paraphrase: "Smartphones are now ____.", example: "" },
-      { word: "viable", pos: "adj", meaning_uz: "hayotiy / amalga oshirsa bo‘ladigan", synonym_en: "feasible", paraphrase: "Solar rail is a ____ option.", example: "" }
+      { word: "corroborate", pos: "verb", meaning_uz: "tasdiqlamoq", synonym_en: "confirm, verify, validate", paraphrase: "Independent reports ____ the initial findings." },
+      { word: "mitigate", pos: "verb", meaning_uz: "yumshatmoq", synonym_en: "alleviate, lessen, ease", paraphrase: "Trees help ____ urban heat." },
+      { word: "exacerbate", pos: "verb", meaning_uz: "yanada kuchaytirmoq", synonym_en: "worsen, aggravate, intensify", paraphrase: "Delaying repairs will ____ the fault." },
+      { word: "foster", pos: "verb", meaning_uz: "rag‘batlantirmoq", synonym_en: "encourage, promote, nurture", paraphrase: "Seminars ____ critical inquiry." },
+      { word: "ambiguous", pos: "adj", meaning_uz: "noaniq", synonym_en: "unclear, vague, equivocal", paraphrase: "The clause remained ____ to both parties." },
+      { word: "pragmatic", pos: "adj", meaning_uz: "amaliy", synonym_en: "practical, realistic, sensible", paraphrase: "They adopted a ____ timetable." },
+      { word: "scrutinize", pos: "verb", meaning_uz: "sinchkovlik bilan tekshirmoq", synonym_en: "examine, inspect, analyze", paraphrase: "Auditors ____ every invoice." },
+      { word: "coherent", pos: "adj", meaning_uz: "izchil", synonym_en: "logical, consistent, unified", paraphrase: "Her essay presented a ____ argument." },
+      { word: "deteriorate", pos: "verb", meaning_uz: "yomonlashmoq", synonym_en: "decline, worsen, degrade", paraphrase: "Road surfaces ____ rapidly in frost." },
+      { word: "allocate", pos: "verb", meaning_uz: "taqsimlamoq", synonym_en: "assign, distribute, allot", paraphrase: "Funds were ____ to lab equipment." },
+      { word: "ubiquitous", pos: "adj", meaning_uz: "keng tarqalgan", synonym_en: "omnipresent, pervasive, everywhere", paraphrase: "Smartphones are now ____." },
+      { word: "viable", pos: "adj", meaning_uz: "hayotiy / amalga oshirsa bo‘ladigan", synonym_en: "feasible, workable, achievable", paraphrase: "Solar rail is a ____ option." }
     ];
 
     const tg = window.Telegram && window.Telegram.WebApp;
@@ -459,6 +472,48 @@
       } catch { return null; }
     }
 
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Faqat inglizcha sinonimlarni ajratib olish
+    function getEnglishSynonyms(item) {
+      const raw = item.synonyms || item.synonym_en || "";
+      const list = Array.isArray(raw) ? raw : String(raw).split(/[,;/|]+/);
+      return [...new Set(
+        list
+          .map(s => s.replace(/\([^)]*\)/g, "").trim())
+          .filter(s => s && /^[A-Za-z\s'-]+$/.test(s))
+      )];
+    }
+
+    // Barcha so‘z va sinonimlardan adolatli chalg‘ituvchi hovuz
+    function buildDistractorPool(vocabList, excludeWord) {
+      const target = String(excludeWord || "").toLowerCase().trim();
+      const pool = new Set();
+      vocabList.forEach(item => {
+        const w = String(item.word || "").trim();
+        if (w && w.toLowerCase() !== target) pool.add(w);
+        getEnglishSynonyms(item).forEach(syn => {
+          if (syn.toLowerCase() !== target) pool.add(syn);
+        });
+      });
+      return [...pool];
+    }
+
+    function buildFairOptions(correctText, pool, count = 4) {
+      const clean = String(correctText).trim();
+      const distractors = shuffle(
+        pool.filter(x => x.toLowerCase() !== clean.toLowerCase())
+      ).slice(0, count - 1);
+      return shuffle([clean, ...distractors]);
+    }
+
     async function apiGet(params) {
       if (!API_URL) return null;
       const qs = new URLSearchParams(params).toString();
@@ -479,7 +534,7 @@
     function rebuildQueue() {
       const pool = state.words.filter(w => !state.mastered.includes(w.word.toLowerCase()));
       const source = pool.length ? pool : [...state.words];
-      state.queue = [...source].sort(() => Math.random() - 0.5);
+      state.queue = shuffle(source);
       state.currentIndex = 0;
     }
 
@@ -496,15 +551,6 @@
       $("stMyDaily").textContent = state.daily;
     }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function renderQuestion() {
       if (!state.queue.length) rebuildQueue();
       const item = state.queue[state.currentIndex % state.queue.length];
@@ -512,41 +558,85 @@
       state.locked = false;
 
       $("wordPos").textContent = item.pos || "vocab";
-      const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
-      const choices = shuffle([item, ...others]);
+      const synList = getEnglishSynonyms(item);
+      const synHint = $("synonymsHint");
 
-      let prompt = "";
-      let optionText = w => w.meaning_uz;
+      $("toast").textContent = "";
+      $("toast").className = "toast";
+
+      let optionsData = [];
 
       if (state.mode === "speed") {
         $("modeLabel").textContent = "Speed Match";
         $("targetWord").textContent = item.word;
-        prompt = "Eng aniq ma’nosini tanlang:";
-        optionText = w => w.meaning_uz;
+        $("promptHint").textContent = "Eng aniq ma’nosini tanlang:";
+        synHint.textContent = synList.length ? `Synonyms: ${synList.slice(0, 3).join(", ")}` : "";
+        synHint.classList.toggle("hidden", !synList.length);
+
+        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
+        optionsData = shuffle([item, ...others]).map(w => ({
+          label: w.meaning_uz,
+          isCorrect: w.word === item.word
+        }));
+
       } else if (state.mode === "paraphrase") {
         $("modeLabel").textContent = "Paraphrase";
         $("targetWord").textContent = item.paraphrase || `Context: ${item.meaning_uz}`;
-        prompt = "Bo‘sh o‘ringa mos akademik so‘zni toping:";
-        optionText = w => w.word;
-      } else {
+        $("promptHint").textContent = "Bo‘sh o‘ringa mos akademik so‘zni toping:";
+        synHint.classList.add("hidden");
+
+        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
+        optionsData = shuffle([item, ...others]).map(w => ({
+          label: w.word,
+          isCorrect: w.word === item.word
+        }));
+
+      } else if (state.mode === "synonyms") {
         $("modeLabel").textContent = "Synonyms";
         $("targetWord").textContent = item.word;
-        prompt = "Sinonim yoki yaqin ifodani tanlang:";
-        optionText = w => w.synonym_en || w.meaning_uz;
-      }
+        $("promptHint").textContent = "Inglizcha sinonimini tanlang:";
+        synHint.classList.add("hidden");
 
-      $("promptHint").textContent = prompt;
-      $("toast").textContent = "";
-      $("toast").className = "toast";
+        const correctSyn = synList.length ? shuffle(synList)[0] : item.word;
+        const pool = buildDistractorPool(state.words, item.word).filter(
+          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
+        );
+        const choices = buildFairOptions(correctSyn, pool, 4);
+        optionsData = choices.map(label => ({
+          label,
+          isCorrect: label.toLowerCase() === correctSyn.toLowerCase()
+        }));
+
+      } else {
+        // 4-o'yin: Odd One Out
+        $("modeLabel").textContent = "Odd One Out";
+        $("targetWord").textContent = item.word;
+        $("promptHint").textContent = "Qaysi so‘z sinonim EMAS?";
+        synHint.classList.add("hidden");
+
+        const validSyns = synList.length >= 3
+          ? shuffle(synList).slice(0, 3)
+          : [item.word, ...synList].slice(0, 3);
+
+        const foreignPool = buildDistractorPool(state.words, item.word).filter(
+          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
+        );
+        const oddWord = foreignPool.length ? shuffle(foreignPool)[0] : "unrelated";
+
+        optionsData = shuffle([
+          ...validSyns.map(label => ({ label, isCorrect: false })),
+          { label: oddWord, isCorrect: true }
+        ]);
+      }
 
       const box = $("optionsBox");
       box.innerHTML = "";
-      choices.forEach(c => {
+      optionsData.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "opt";
         btn.type = "button";
-        btn.textContent = optionText(c);
-        btn.onclick = () => handleAnswer(btn, c.word === item.word);
+        btn.textContent = opt.label;
+        btn.onclick = () => handleAnswer(btn, opt.isCorrect);
         box.appendChild(btn);
       });
 
@@ -674,67 +764,3 @@
       $("toast").textContent = "Natija Google Sheets’ga yuborildi";
       $("toast").className = "toast ok";
     };
-
-    $("statsBtn").onclick = async () => {
-      $("statsCard").classList.toggle("hidden");
-      if ($("statsCard").classList.contains("hidden")) return;
-      try {
-        const res = await apiGet({ action: "group_status", group: state.group_name });
-        if (!res || !res.ok) throw new Error();
-        $("statsMeta").textContent = `${res.group} — yangilandi`;
-        $("stTotal").textContent = res.total;
-        $("stSubmitted").textContent = res.submitted;
-        $("stPending").textContent = res.pending;
-      } catch {
-        $("statsMeta").textContent = "Ma’lumot olib bo‘lmadi (API_URL yoki Sheet’ni tekshiring)";
-      }
-    };
-
-    $("adminToggleBtn").onclick = () => {
-      $("adminCard").classList.toggle("hidden");
-      $("vocabDayInput").value = todayKey();
-    };
-
-    $("saveVocabBtn").onclick = async () => {
-      if ($("adminCodeInput").value.trim() !== ADMIN_CODE) {
-        $("adminToast").textContent = "ADMIN_CODE noto‘g‘ri";
-        $("adminToast").className = "toast err";
-        return;
-      }
-      const lines = $("vocabLinesInput").value.split("\n").map(l => l.trim()).filter(Boolean);
-      const words = lines.map(line => {
-        const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
-        return { word, pos, meaning_uz, synonym_en, paraphrase };
-      }).filter(w => w.word && w.meaning_uz);
-
-      const day = $("vocabDayInput").value.trim() || todayKey();
-      const title = $("passageTitleInput").value.trim() || "Daily Passage";
-      const text = $("passageTextInput").value.trim();
-
-      const res = await apiPost({
-        action: "add_vocab_pack",
-        day,
-        group_name: state.group_name,
-        title,
-        text,
-        words
-      });
-
-      if (res && res.ok) {
-        state.passage = { day, title, text };
-        if (words.length >= 4) {
-          state.words = words;
-          state.mastered = [];
-          rebuildQueue();
-          renderQuestion();
-        }
-        $("adminToast").textContent = `Saqlandi: ${res.added_words} ta so‘z`;
-        $("adminToast").className = "toast ok";
-      } else {
-        $("adminToast").textContent = "Saqlashda xato";
-        $("adminToast").className = "toast err";
-      }
-    };
-  </script>
-</body>
-</html>
