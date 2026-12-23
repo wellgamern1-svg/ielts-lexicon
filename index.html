@@ -185,7 +185,7 @@
       font-family: inherit;
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 150px; resize: vertical; }
 
     button {
       cursor: pointer;
@@ -324,6 +324,17 @@
     .toast.ok { color: var(--ok); }
     .toast.err { color: var(--err); }
 
+    .preview-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -419,7 +430,7 @@
 
       <section id="gameCard" class="card">
         <div class="word-head">
-          <span class="pos" id="wordPos">noun</span>
+          <span class="pos" id="wordPos">vocab</span>
           <span style="font-size: 12px; color: var(--muted);" id="modeLabel">Speed Match</span>
         </div>
         <div class="target-word" id="targetWord">—</div>
@@ -447,15 +458,16 @@
       </section>
 
       <section id="adminCard" class="card hidden">
-        <h3 style="margin: 0 0 8px;">Admin — Kunlik Passage &amp; Vocab qo‘shish</h3>
+        <h3 style="margin: 0 0 8px;">Admin — Ro‘yxatdan Vocab qo‘shish</h3>
         <div class="row" style="margin-bottom: 8px;">
-          <input id="adminCodeInput" type="password" placeholder="ADMIN_CODE" />
+          <input id="adminCodeInput" type="password" placeholder="ADMIN_CODE (LEXICON_ADMIN)" />
           <input id="vocabDayInput" placeholder="Sana (YYYY-MM-DD)" />
         </div>
-        <input id="passageTitleInput" placeholder="Passage sarlavhasi" style="margin-bottom: 8px;" />
-        <textarea id="passageTextInput" placeholder="30–80 so‘zlik passage matni..." style="margin-bottom: 8px;"></textarea>
-        <textarea id="vocabLinesInput" placeholder="Har qatorda: word | pos | meaning_uz | synonym_en | paraphrase_gap" style="margin-bottom: 8px;"></textarea>
-        <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Sheet’ga saqlash</button>
+        <input id="passageTitleInput" placeholder="Passage / Mavzu sarlavhasi (ixtiyoriy)" style="margin-bottom: 8px;" />
+        <textarea id="passageTextInput" placeholder="Qisqa izoh yoki 1 ta abzats passage (ixtiyoriy)" style="min-height: 75px; margin-bottom: 8px;"></textarea>
+        <div class="preview-badge" id="parsedCountBadge">0 ta so‘z aniqlandi</div>
+        <textarea id="vocabLinesInput" placeholder="Ro‘yxatingizni shundayligicha tashlang:&#10;1. pacifier - soother, comforter, calming device&#10;2. implication - consequence, effect&#10;3. underlie - form the basis of, underpin, support" style="margin-bottom: 8px;"></textarea>
+        <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Sheet’ga va o‘yinga saqlash</button>
         <div class="toast" id="adminToast"></div>
       </section>
     </main>
@@ -558,6 +570,53 @@
       return copy;
     }
 
+    // AQLLI PARSER: "1. word - syn1, syn2" yoki "word | pos | meaning_uz | syn | paraphrase"
+    function parseSmartVocab(rawText) {
+      const lines = rawText.split("\n").map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+
+      for (const line of lines) {
+        // Agar eski "|" formatda bo'lsa
+        if (line.includes("|")) {
+          const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
+          if (word) {
+            parsed.push({
+              word,
+              pos: pos || "vocab",
+              meaning_uz: meaning_uz || synonym_en || word,
+              synonym_en: synonym_en || "",
+              paraphrase: paraphrase || `Choose the focus word matching: ${synonym_en || meaning_uz}`
+            });
+          }
+          continue;
+        }
+
+        // Yangi "1. word - syn1, syn2" yoki "word – syn1, syn2" formati
+        const cleaned = line.replace(/^\d+[\.\)\s]+/, "").trim();
+        const sepMatch = cleaned.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+        if (!sepMatch) continue;
+
+        const focusWord = sepMatch[1].trim();
+        const rightPart = sepMatch[2].trim();
+        const synTokens = rightPart.split(",").map(s => s.trim()).filter(Boolean);
+
+        // O'zbekcha so'z bo'lsa (masalan "savodxonlik", "taslim bolmoq") meaning_uz ga olamiz
+        const uzHint = synTokens.find(t => /o‘|g‘|sh|ch|bolmoq|lik$/i.test(t)) || "";
+        const enSyns = synTokens.join(", ");
+
+        if (focusWord && enSyns) {
+          parsed.push({
+            word: focusWord,
+            pos: "focus",
+            meaning_uz: uzHint || enSyns,
+            synonym_en: enSyns,
+            paraphrase: `Match the word for: "${enSyns}"`
+          });
+        }
+      }
+      return parsed;
+    }
+
     function getEnglishSynonyms(item) {
       const raw = item.synonyms || item.synonym_en || "";
       const list = Array.isArray(raw) ? raw : String(raw).split(/[,;/|]+/);
@@ -641,7 +700,7 @@
       state.currentItem = item;
       state.locked = false;
 
-      $("wordPos").textContent = item.pos || "vocab";
+      $("wordPos").textContent = item.pos || "focus";
       const synList = getEnglishSynonyms(item);
       const synHint = $("synonymsHint");
 
@@ -653,20 +712,20 @@
       if (state.mode === "speed") {
         $("modeLabel").textContent = "Speed Match";
         $("targetWord").textContent = item.word;
-        $("promptHint").textContent = "Eng aniq ma’nosini tanlang:";
-        synHint.textContent = synList.length ? `Synonyms: ${synList.slice(0, 3).join(", ")}` : "";
-        synHint.classList.toggle("hidden", !synList.length);
+        $("promptHint").textContent = "Ushbu focus so‘zga eng mos sinonim / ma’noni tanlang:";
+        synHint.classList.add("hidden");
 
+        const targetLabel = item.meaning_uz || item.synonym_en;
         const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
         optionsData = shuffle([item, ...others]).map(w => ({
-          label: w.meaning_uz,
+          label: w.meaning_uz || w.synonym_en,
           isCorrect: w.word === item.word
         }));
 
       } else if (state.mode === "paraphrase") {
         $("modeLabel").textContent = "Paraphrase";
-        $("targetWord").textContent = item.paraphrase || `Context: ${item.meaning_uz}`;
-        $("promptHint").textContent = "Bo‘sh o‘ringa mos akademik so‘zni toping:";
+        $("targetWord").textContent = item.paraphrase || `Match: ${item.synonym_en || item.meaning_uz}`;
+        $("promptHint").textContent = "Yuqoridagi izohga mos FOCUS so‘zni toping:";
         synHint.classList.add("hidden");
 
         const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
@@ -681,14 +740,14 @@
         $("promptHint").textContent = "Inglizcha sinonimini tanlang:";
         synHint.classList.add("hidden");
 
-        const correctSyn = synList.length ? shuffle(synList)[0] : item.word;
+        const correctSyn = synList.length ? shuffle(synList)[0] : item.meaning_uz;
         const pool = buildDistractorPool(state.words, item.word).filter(
           w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
         );
         const choices = buildFairOptions(correctSyn, pool, 4);
         optionsData = choices.map(label => ({
           label,
-          isCorrect: label.toLowerCase() === correctSyn.toLowerCase()
+          isCorrect: label.toLowerCase() === String(correctSyn).toLowerCase()
         }));
 
       } else {
@@ -803,7 +862,7 @@
           state: { mastered: state.mastered }
         });
       } catch {
-        // Server javob bermasa ham lokal holat saqlanadi
+        // Offline rejimda ham lokal holat saqlanadi
       }
     }
 
@@ -839,9 +898,7 @@
           renderQuestion();
           return syncProgress(false);
         })
-        .catch(() => {
-          // Offline rejimda ham ishlayveradi
-        });
+        .catch(() => {});
     };
 
     $("switchUserBtn").onclick = () => {
@@ -884,21 +941,35 @@
       $("vocabDayInput").value = todayKey();
     };
 
+    $("vocabLinesInput").addEventListener("input", () => {
+      const list = parseSmartVocab($("vocabLinesInput").value);
+      $("parsedCountBadge").textContent = `${list.length} ta so‘z aniqlandi`;
+    });
+
     $("saveVocabBtn").onclick = async () => {
       if ($("adminCodeInput").value.trim() !== ADMIN_CODE) {
         $("adminToast").textContent = "ADMIN_CODE noto‘g‘ri";
         $("adminToast").className = "toast err";
         return;
       }
-      const lines = $("vocabLinesInput").value.split("\n").map(l => l.trim()).filter(Boolean);
-      const words = lines.map(line => {
-        const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
-        return { word, pos, meaning_uz, synonym_en, paraphrase };
-      }).filter(w => w.word && w.meaning_uz);
+
+      const words = parseSmartVocab($("vocabLinesInput").value);
+      if (words.length < 4) {
+        $("adminToast").textContent = "Kamida 4 ta so‘z kiriting";
+        $("adminToast").className = "toast err";
+        return;
+      }
 
       const day = $("vocabDayInput").value.trim() || todayKey();
-      const title = $("passageTitleInput").value.trim() || "Daily Passage";
-      const text = $("passageTextInput").value.trim();
+      const title = $("passageTitleInput").value.trim() || "Daily Vocabulary Set";
+      const text = $("passageTextInput").value.trim() || `Today's practice includes ${words.length} focus words and synonyms.`;
+
+      // Darhol o'yinga yuklaymiz
+      state.passage = { day, title, text };
+      state.words = words;
+      state.mastered = [];
+      rebuildQueue();
+      renderQuestion();
 
       try {
         const res = await apiPost({
@@ -911,21 +982,14 @@
         });
 
         if (res && res.ok) {
-          state.passage = { day, title, text };
-          if (words.length >= 4) {
-            state.words = words;
-            state.mastered = [];
-            rebuildQueue();
-            renderQuestion();
-          }
-          $("adminToast").textContent = `Saqlandi: ${res.added_words} ta so‘z`;
+          $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z (Sheet + o‘yin yangilandi)`;
           $("adminToast").className = "toast ok";
         } else {
-          $("adminToast").textContent = "Saqlashda xato";
+          $("adminToast").textContent = `O‘yinga yuklandi (${words.length} ta), lekin Sheet javob bermadi`;
           $("adminToast").className = "toast err";
         }
       } catch {
-        $("adminToast").textContent = "Server bilan ulanishda xato";
+        $("adminToast").textContent = `O‘yinga yuklandi (${words.length} ta), server bilan ulanishda xato`;
         $("adminToast").className = "toast err";
       }
     };
