@@ -80,7 +80,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0;
+      margin: 14px 0 0;
     }
 
     .pill {
@@ -91,6 +91,73 @@
       font-size: 12.5px;
       font-weight: 500;
       color: var(--ink);
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-meta strong {
+      font-size: 13.5px;
+      color: var(--accent);
+    }
+
+    .progress-meta span {
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #2e7d6b);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body[data-theme="bb"] .progress-fill {
+      background: linear-gradient(90deg, #b8924f, #e0c588);
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 75%
+      );
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
 
     .card {
@@ -322,7 +389,17 @@
         <div class="pill" id="pillId">—</div>
         <div class="pill" id="pillGroup">—</div>
         <div class="pill" id="pillStreak">Streak: 0</div>
-        <div class="pill" id="pillQueue">Navbat: 0/0</div>
+        <div class="pill" id="pillQueue">O‘zlashtirildi: 0/0</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <strong id="progressPercent">0%</strong>
+          <span id="progressDetail">0 / 0 ta so‘z · 0 ta qoldi</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
 
       <div class="modes">
@@ -540,8 +617,17 @@
       $("pillId").textContent = state.student_id;
       $("pillGroup").textContent = state.group_name;
       $("pillStreak").textContent = `Streak: ${state.streak}`;
-      const done = Math.min(state.mastered.length, state.words.length);
-      $("pillQueue").textContent = `O‘zlashtirildi: ${done}/${state.words.length}`;
+
+      const total = state.words.length;
+      const done = Math.min(state.mastered.length, total);
+      const left = Math.max(total - done, 0);
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      $("pillQueue").textContent = `O‘zlashtirildi: ${done}/${total}`;
+      $("progressPercent").textContent = `${pct}%`;
+      $("progressDetail").textContent = `${done} / ${total} ta so‘z · ${left} ta qoldi`;
+      $("progressFill").style.width = `${pct}%`;
+
       $("passageTitle").textContent = state.passage.title || "Daily Passage";
       $("passageText").textContent = state.passage.text || "";
       const wordCount = (state.passage.text || "").trim().split(/\s+/).filter(Boolean).length;
@@ -742,13 +828,11 @@
         state.mastered = Array.isArray(local.mastered) ? local.mastered : [];
       }
 
-      // Darhol o'yin ekranini ochamiz
       rebuildQueue();
       $("loginCard").classList.add("hidden");
       $("mainApp").classList.remove("hidden");
       renderQuestion();
 
-      // Google Sheets bilan orqa fonda ulanamiz
       loadRemoteData()
         .then(() => {
           rebuildQueue();
