@@ -2,325 +2,739 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter Lexicon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lexicon — IELTS Vocabulary</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1320;
-      --card: rgba(18, 30, 48, 0.88);
-      --text: #eef5ff;
-      --muted: #9eb3cc;
-      --accent: #67d4ff;
-      --accent-2: #9bf6ff;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #efece6;
+      --ink: #17191c;
+      --muted: #5c626b;
+      --line: #ded9cf;
+      --accent: #1f4e46;
+      --accent-soft: #e6efed;
+      --ok: #1f6f43;
+      --err: #9e2a2b;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; }
+
+    body[data-theme="bb"] {
+      --bg: #121518;
+      --surface: #191d22;
+      --surface-2: #22272e;
+      --ink: #eef1f4;
+      --muted: #9aa2ad;
+      --line: #2d343e;
+      --accent: #c8a96e;
+      --accent-soft: rgba(200, 169, 110, 0.14);
+      --ok: #4ea874;
+      --err: #d96b6b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(103, 212, 255, 0.18), transparent 55%),
-        linear-gradient(180deg, #09101c 0%, #112036 65%, #182c47 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.4s ease;
+      padding: 16px 14px 36px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    body.theme-st {
-      background:
-        radial-gradient(circle at 50% 15%, rgba(235, 58, 74, 0.22), transparent 55%),
-        linear-gradient(180deg, #120912 0%, #24101d 70%, #140b14 100%);
-    }
-    body.theme-bb {
-      background:
-        radial-gradient(circle at 50% 15%, rgba(34, 197, 94, 0.2), transparent 55%),
-        linear-gradient(180deg, #0a1410 0%, #11261d 70%, #09140f 100%);
-    }
-    .forest {
-      position: fixed;
-      inset: auto 0 0 0;
-      height: 110px;
-      pointer-events: none;
-      opacity: 0.35;
-      background:
-        linear-gradient(135deg, transparent 48%, #060b13 49%),
-        linear-gradient(225deg, transparent 48%, #060b13 49%);
-      background-size: 48px 90px;
-      z-index: 0;
-    }
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
+
+    .app {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 18px 14px 48px;
     }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      backdrop-filter: blur(8px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
     }
-    h1, h2, h3 { margin: 0 0 8px; }
-    p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-    input, select, button {
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
       width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
       padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       font-size: 14px;
+      font-family: inherit;
     }
-    input, select {
-      background: rgba(8, 15, 26, 0.75);
-      color: var(--text);
-    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
     button {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #061321;
-      font-weight: 700;
-      border: none;
       cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--ink);
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    body[data-theme="bb"] .btn-primary {
+      color: #121518;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .passage-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .passage-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pos {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .target-word {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 38px;
+      line-height: 1.1;
+      margin: 4px 0 10px;
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .opt {
+      text-align: left;
+      padding: 13px 14px;
+      font-weight: 500;
+    }
+
+    .opt.ok {
+      border-color: var(--ok);
+      background: rgba(31, 111, 67, 0.14);
+      color: var(--ok);
+    }
+
+    .opt.err {
+      border-color: var(--err);
+      background: rgba(158, 42, 43, 0.14);
+      color: var(--err);
+    }
+
+    .shake {
+      animation: shakeX 0.32s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .toast {
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .toast.ok { color: var(--ok); }
+    .toast.err { color: var(--err); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin-top: 10px;
     }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-      margin-right: 6px;
-    }
-    .hidden { display: none; }
-    .word-box {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.05);
-      margin: 10px 0;
-    }
-    .footer {
+
+    .stat {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px;
       text-align: center;
-      font-size: 12px;
+    }
+
+    .stat strong { display: block; font-size: 18px; }
+    .stat span { font-size: 11.5px; color: var(--muted); }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-top: 14px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 540px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .target-word { font-size: 32px; }
     }
   </style>
 </head>
 <body>
-  <div class="forest"></div>
-  <div class="wrap">
-    <div class="card">
-      <h1>Winter Lexicon</h1>
-      <p>Kunlik lug‘at mashqlari, streak va guruh monitoringi.</p>
-      <div id="login-box">
-        <label>Login ID</label>
-        <input id="student-id" placeholder="Masalan: STU-101" />
-        <label>Ism familiya</label>
-        <input id="student-name" placeholder="O‘quvchi ismi" />
-        <label>Guruh</label>
-        <select id="group-select" onchange="applyGroupTheme()">
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <h1 class="brand">Lexicon</h1>
+        <div class="subtitle">Academic Passage &amp; Vocabulary Practice</div>
+      </div>
+      <button id="switchUserBtn" type="button">Akkaunt</button>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="loginCard" class="card" style="margin-top: 14px;">
+      <h3 style="margin: 0 0 10px;">Kirish</h3>
+      <div class="row" style="margin-bottom: 10px;">
+        <input id="studentIdInput" placeholder="Student ID (masalan: STU-101)" />
+        <input id="studentNameInput" placeholder="Ism (ixtiyoriy)" />
+      </div>
+      <div class="row" style="margin-bottom: 12px;">
+        <select id="groupSelect">
           <option value="Friends don't lie">Friends don't lie</option>
           <option value="BB">BB</option>
         </select>
-        <button onclick="login()">Kirish</button>
+      </div>
+      <button id="loginBtn" class="btn-primary" style="width: 100%;" type="button">Davom etish</button>
+    </section>
+
+    <!-- MAIN -->
+    <main id="mainApp" class="hidden">
+      <div class="pill-row">
+        <div class="pill" id="pillId">—</div>
+        <div class="pill" id="pillGroup">—</div>
+        <div class="pill" id="pillStreak">Streak: 0</div>
+        <div class="pill" id="pillQueue">Navbat: 0/0</div>
       </div>
 
-      <div id="app-box" class="hidden">
-        <div class="row" style="align-items:center; justify-content:space-between;">
-          <div>
-            <span class="pill" id="badge-id"></span>
-            <span class="pill" id="badge-group"></span>
-          </div>
-          <span class="pill" id="badge-streak">Streak: 0</span>
-        </div>
-
-        <div class="row" style="margin-top:10px;">
-          <button class="secondary" style="flex:1" onclick="setMode('speed')">Speed Match</button>
-          <button class="secondary" style="flex:1" onclick="setMode('paraphrase')">Paraphrase</button>
-          <button class="secondary" style="flex:1" onclick="setMode('synonyms')">Synonyms</button>
-        </div>
-
-        <div class="word-box">
-          <div id="mode-label" class="pill">Speed Match</div>
-          <h2 id="term-text" style="margin-top:8px;">ubiquitous</h2>
-          <p id="hint-text">Present everywhere at the same time</p>
-          <div class="row" id="options-box"></div>
-        </div>
-
-        <button onclick="submitDaily()">Kunlik natijani yuborish</button>
-        <button class="secondary" onclick="toggleAdmin()">Admin monitoring</button>
+      <div class="modes">
+        <button class="mode-btn active" data-mode="speed" type="button">Speed Match</button>
+        <button class="mode-btn" data-mode="paraphrase" type="button">Paraphrase</button>
+        <button class="mode-btn" data-mode="synonyms" type="button">Synonyms</button>
       </div>
-    </div>
 
-    <div class="card hidden" id="admin-box">
-      <h3>Admin monitoring</h3>
-      <label>Admin kodi</label>
-      <input id="admin-code" type="password" placeholder="Belgilanган kodni kiriting" />
-      <button onclick="loadAdminStats()">Statistikani ko‘rish</button>
-      <div id="admin-result" style="margin-top:10px;"></div>
-    </div>
+      <div class="passage-box">
+        <div class="passage-title">
+          <span id="passageTitle">Daily Passage</span>
+          <span id="passageCount">0 words</span>
+        </div>
+        <div id="passageText"></div>
+      </div>
+
+      <section id="gameCard" class="card">
+        <div class="word-head">
+          <span class="pos" id="wordPos">noun</span>
+          <span style="font-size: 12px; color: var(--muted);" id="modeLabel">Speed Match</span>
+        </div>
+        <div class="target-word" id="targetWord">—</div>
+        <div id="promptHint" style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="toast" id="toast"></div>
+      </section>
+
+      <div class="row" style="margin-bottom: 14px;">
+        <button id="submitBtn" class="btn-primary" style="flex: 1;" type="button">Kunlik natijani yuborish</button>
+        <button id="statsBtn" style="flex: 1;" type="button">Statistikani ko‘rish</button>
+        <button id="adminToggleBtn" type="button">Admin</button>
+      </div>
+
+      <section id="statsCard" class="card hidden">
+        <h3 style="margin: 0 0 6px;">Guruh statistikasi</h3>
+        <div id="statsMeta" style="font-size: 13px; color: var(--muted);"></div>
+        <div class="stats-grid">
+          <div class="stat"><strong id="stTotal">0</strong><span>Jami</span></div>
+          <div class="stat"><strong id="stSubmitted">0</strong><span>Topshirgan</span></div>
+          <div class="stat"><strong id="stPending">0</strong><span>Kutilmoqda</span></div>
+          <div class="stat"><strong id="stMyDaily">0</strong><span>Mening bugunim</span></div>
+        </div>
+      </section>
+
+      <section id="adminCard" class="card hidden">
+        <h3 style="margin: 0 0 8px;">Admin — Kunlik Passage &amp; Vocab qo‘shish</h3>
+        <div class="row" style="margin-bottom: 8px;">
+          <input id="adminCodeInput" type="password" placeholder="ADMIN_CODE" />
+          <input id="vocabDayInput" placeholder="Sana (YYYY-MM-DD)" />
+        </div>
+        <input id="passageTitleInput" placeholder="Passage sarlavhasi" style="margin-bottom: 8px;" />
+        <textarea id="passageTextInput" placeholder="30–80 so‘zlik passage matni..." style="margin-bottom: 8px;"></textarea>
+        <textarea id="vocabLinesInput" placeholder="Har qatorda: word | pos | meaning_uz | synonym_en | paraphrase_gap" style="margin-bottom: 8px;"></textarea>
+        <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Sheet’ga saqlash</button>
+        <div class="toast" id="adminToast"></div>
+      </section>
+    </main>
 
     <div class="footer">@alisherShoniyozov</div>
   </div>
 
   <script>
-    const API_URL = "[https://script.google.com/macros/s/.../exec](https://script.google.com/macros/s/.../exec)";
-    const ADMIN_CODE = "lexicon2026";
+    // O'zingizning Apps Script Web App URL manzilini shu yerga qo'ying:
+    const API_URL = "https://script.google.com/macros/s/AKfycbwRSIqUMcdULnSlL6cGvnL9o3oSJrKN8kot_Eo-HADyIhyUhBusUGvZJaAMtfjFQn26/exec";
+    const ADMIN_CODE = "LEXICON_ADMIN"; // Code/index'dagi kodingiz bilan moslang
 
-    const BANK = [
-      { term: "ubiquitous", hint: "Present everywhere", answer: "keng tarqalgan", opts: ["keng tarqalgan", "kam uchraydigan", "tasodifiy"] },
-      { term: "mitigate", hint: "Make less severe", answer: "yumshatmoq", opts: ["kuchaytirmoq", "yumshatmoq", "bekor qilmoq"] },
-      { term: "corroborate", hint: "Confirm or support", answer: "tasdiqlamoq", opts: ["shubhalanmoq", "tasdiqlamoq", "yashirmoq"] }
+    const FALLBACK_PASSAGE = {
+      day: "default",
+      title: "Urban Transit & Productivity",
+      text: "Commuters increasingly corroborate transit delays using real-time telemetry. Planners mitigate congestion by reallocating buses to high-demand corridors, fostering punctual routines without exacerbating municipal budgets."
+    };
+
+    const FALLBACK_WORDS = [
+      { word: "corroborate", pos: "verb", meaning_uz: "tasdiqlamoq", synonym_en: "confirm", paraphrase: "Independent reports ____ the initial findings.", example: "" },
+      { word: "mitigate", pos: "verb", meaning_uz: "yumshatmoq", synonym_en: "alleviate", paraphrase: "Trees help ____ urban heat.", example: "" },
+      { word: "exacerbate", pos: "verb", meaning_uz: "yanada kuchaytirmoq", synonym_en: "worsen", paraphrase: "Delaying repairs will ____ the fault.", example: "" },
+      { word: "foster", pos: "verb", meaning_uz: "rag‘batlantirmoq", synonym_en: "encourage", paraphrase: "Seminars ____ critical inquiry.", example: "" },
+      { word: "ambiguous", pos: "adj", meaning_uz: "noaniq", synonym_en: "unclear", paraphrase: "The clause remained ____ to both parties.", example: "" },
+      { word: "pragmatic", pos: "adj", meaning_uz: "amaliy", synonym_en: "practical", paraphrase: "They adopted a ____ timetable.", example: "" },
+      { word: "scrutinize", pos: "verb", meaning_uz: "sinchkovlik bilan tekshirmoq", synonym_en: "examine", paraphrase: "Auditors ____ every invoice.", example: "" },
+      { word: "coherent", pos: "adj", meaning_uz: "izchil", synonym_en: "logical", paraphrase: "Her essay presented a ____ argument.", example: "" },
+      { word: "deteriorate", pos: "verb", meaning_uz: "yomonlashmoq", synonym_en: "decline", paraphrase: "Road surfaces ____ rapidly in frost.", example: "" },
+      { word: "allocate", pos: "verb", meaning_uz: "taqsimlamoq", synonym_en: "assign", paraphrase: "Funds were ____ to lab equipment.", example: "" },
+      { word: "ubiquitous", pos: "adj", meaning_uz: "keng tarqalgan", synonym_en: "omnipresent", paraphrase: "Smartphones are now ____.", example: "" },
+      { word: "viable", pos: "adj", meaning_uz: "hayotiy / amalga oshirsa bo‘ladigan", synonym_en: "feasible", paraphrase: "Solar rail is a ____ option.", example: "" }
     ];
 
-    let state = {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const state = {
       student_id: "",
-      tg_id: "",
       name: "",
       group_name: "Friends don't lie",
+      mode: "speed",
       streak: 0,
       daily: 0,
       weekly: 0,
       monthly: 0,
       submitted_today: false,
-      mode: "speed",
-      idx: 0
+      mastered: [],
+      passage: FALLBACK_PASSAGE,
+      words: FALLBACK_WORDS,
+      queue: [],
+      currentIndex: 0,
+      currentItem: null,
+      locked: false
     };
 
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (u) {
-        state.tg_id = String(u.id || "");
-        document.getElementById("student-name").value = [u.first_name, u.last_name].filter(Boolean).join(" ");
+    const $ = id => document.getElementById(id);
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function applyTheme(group) {
+      document.body.dataset.theme = group === "BB" ? "bb" : "editorial";
+    }
+
+    function storageKey(id) {
+      return `lexicon_progress_${id}`;
+    }
+
+    function saveLocal() {
+      if (!state.student_id) return;
+      localStorage.setItem(storageKey(state.student_id), JSON.stringify({
+        student_id: state.student_id,
+        name: state.name,
+        group_name: state.group_name,
+        streak: state.streak,
+        daily: state.daily,
+        weekly: state.weekly,
+        monthly: state.monthly,
+        submitted_today: state.submitted_today,
+        mastered: state.mastered,
+        day: todayKey()
+      }));
+    }
+
+    function loadLocal(id) {
+      try {
+        const raw = localStorage.getItem(storageKey(id));
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch { return null; }
+    }
+
+    async function apiGet(params) {
+      if (!API_URL) return null;
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${API_URL}?${qs}`);
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      if (!API_URL) return null;
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function rebuildQueue() {
+      const pool = state.words.filter(w => !state.mastered.includes(w.word.toLowerCase()));
+      const source = pool.length ? pool : [...state.words];
+      state.queue = [...source].sort(() => Math.random() - 0.5);
+      state.currentIndex = 0;
+    }
+
+    function renderHeader() {
+      $("pillId").textContent = state.student_id;
+      $("pillGroup").textContent = state.group_name;
+      $("pillStreak").textContent = `Streak: ${state.streak}`;
+      const done = Math.min(state.mastered.length, state.words.length);
+      $("pillQueue").textContent = `O‘zlashtirildi: ${done}/${state.words.length}`;
+      $("passageTitle").textContent = state.passage.title || "Daily Passage";
+      $("passageText").textContent = state.passage.text || "";
+      const wordCount = (state.passage.text || "").trim().split(/\s+/).filter(Boolean).length;
+      $("passageCount").textContent = `${wordCount} words`;
+      $("stMyDaily").textContent = state.daily;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-    }
-
-    function applyGroupTheme() {
-      const g = document.getElementById("group-select").value;
-      document.body.classList.remove("theme-st", "theme-bb");
-      if (g === "Friends don't lie") document.body.classList.add("theme-st");
-      if (g === "BB") document.body.classList.add("theme-bb");
-    }
-
-    function login() {
-      const id = document.getElementById("student-id").value.trim();
-      const name = document.getElementById("student-name").value.trim() || id;
-      const group = document.getElementById("group-select").value;
-      if (!id) return alert("Login ID kiriting.");
-
-      state.student_id = id;
-      state.name = name;
-      state.group_name = group;
-      applyGroupTheme();
-
-      document.getElementById("login-box").classList.add("hidden");
-      document.getElementById("app-box").classList.remove("hidden");
-      document.getElementById("badge-id").textContent = id;
-      document.getElementById("badge-group").textContent = group;
-      renderQuestion();
-      syncStudent(false);
-    }
-
-    function setMode(m) {
-      state.mode = m;
-      document.getElementById("mode-label").textContent =
-        m === "speed" ? "Speed Match" : m === "paraphrase" ? "Paraphrase" : "Synonyms";
-      state.idx = (state.idx + 1) % BANK.length;
-      renderQuestion();
+      return copy;
     }
 
     function renderQuestion() {
-      const item = BANK[state.idx % BANK.length];
-      document.getElementById("term-text").textContent = item.term;
-      document.getElementById("hint-text").textContent =
-        state.mode === "synonyms" ? "Closest meaning:" : item.hint;
+      if (!state.queue.length) rebuildQueue();
+      const item = state.queue[state.currentIndex % state.queue.length];
+      state.currentItem = item;
+      state.locked = false;
 
-      const box = document.getElementById("options-box");
+      $("wordPos").textContent = item.pos || "vocab";
+      const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
+      const choices = shuffle([item, ...others]);
+
+      let prompt = "";
+      let optionText = w => w.meaning_uz;
+
+      if (state.mode === "speed") {
+        $("modeLabel").textContent = "Speed Match";
+        $("targetWord").textContent = item.word;
+        prompt = "Eng aniq ma’nosini tanlang:";
+        optionText = w => w.meaning_uz;
+      } else if (state.mode === "paraphrase") {
+        $("modeLabel").textContent = "Paraphrase";
+        $("targetWord").textContent = item.paraphrase || `Context: ${item.meaning_uz}`;
+        prompt = "Bo‘sh o‘ringa mos akademik so‘zni toping:";
+        optionText = w => w.word;
+      } else {
+        $("modeLabel").textContent = "Synonyms";
+        $("targetWord").textContent = item.word;
+        prompt = "Sinonim yoki yaqin ifodani tanlang:";
+        optionText = w => w.synonym_en || w.meaning_uz;
+      }
+
+      $("promptHint").textContent = prompt;
+      $("toast").textContent = "";
+      $("toast").className = "toast";
+
+      const box = $("optionsBox");
       box.innerHTML = "";
-      item.opts.forEach(opt => {
+      choices.forEach(c => {
         const btn = document.createElement("button");
-        btn.className = "secondary";
-        btn.style.flex = "1";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          if (opt === item.answer) {
-            state.daily += 10;
-            state.weekly += 10;
-            state.monthly += 10;
-            alert("To‘g‘ri! +10");
-          } else {
-            alert("Qayta urinib ko‘ring.");
-          }
-          state.idx = (state.idx + 1) % BANK.length;
-          renderQuestion();
-        };
+        btn.className = "opt";
+        btn.type = "button";
+        btn.textContent = optionText(c);
+        btn.onclick = () => handleAnswer(btn, c.word === item.word);
         box.appendChild(btn);
+      });
+
+      renderHeader();
+    }
+
+    function handleAnswer(btn, isCorrect) {
+      if (state.locked) return;
+      if (isCorrect) {
+        state.locked = true;
+        btn.classList.add("ok");
+        state.daily += 1;
+        state.weekly += 1;
+        state.monthly += 1;
+        if (!state.mastered.includes(state.currentItem.word.toLowerCase())) {
+          state.mastered.push(state.currentItem.word.toLowerCase());
+        }
+        state.queue.splice(state.currentIndex, 1);
+        $("toast").textContent = "To‘g‘ri";
+        $("toast").className = "toast ok";
+        saveLocal();
+        renderHeader();
+        setTimeout(() => {
+          if (!state.queue.length) rebuildQueue();
+          renderQuestion();
+        }, 420);
+      } else {
+        btn.classList.add("err");
+        const card = $("gameCard");
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        $("toast").textContent = "Qayta urining";
+        $("toast").className = "toast err";
+        setTimeout(() => btn.classList.remove("err"), 450);
+      }
+    }
+
+    async function loadRemoteData() {
+      try {
+        const st = await apiGet({ action: "student_state", student_id: state.student_id });
+        if (st && st.ok && st.found && st.student) {
+          const s = st.student;
+          state.streak = Math.max(state.streak, Number(s.streak || 0));
+          state.daily = Math.max(state.daily, Number(s.daily || 0));
+          state.weekly = Math.max(state.weekly, Number(s.weekly || 0));
+          state.monthly = Math.max(state.monthly, Number(s.monthly || 0));
+          state.submitted_today = Boolean(s.submitted_today);
+          if (s.state && Array.isArray(s.state.mastered)) {
+            state.mastered = Array.from(new Set([...state.mastered, ...s.state.mastered]));
+          }
+        }
+        const vp = await apiGet({ action: "vocab_pack", day: todayKey(), group: state.group_name });
+        if (vp && vp.ok && Array.isArray(vp.words) && vp.words.length >= 4) {
+          state.words = vp.words;
+          if (vp.passage && vp.passage.text) state.passage = vp.passage;
+        }
+      } catch {
+        // Fallback ishlayveradi
+      }
+    }
+
+    async function syncProgress(submittedToday) {
+      state.submitted_today = submittedToday || state.submitted_today;
+      if (submittedToday && state.streak === 0) state.streak = 1;
+      saveLocal();
+      renderHeader();
+      if (!API_URL) return;
+      await apiPost({
+        action: "save_progress",
+        student_id: state.student_id,
+        tg_id: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "",
+        name: state.name || state.student_id,
+        group_name: state.group_name,
+        streak: state.streak,
+        daily: state.daily,
+        weekly: state.weekly,
+        monthly: state.monthly,
+        submitted_today: state.submitted_today,
+        state: { mastered: state.mastered }
       });
     }
 
-    async function submitDaily() {
-      if (!state.submitted_today) {
-        state.streak += 1;
-        state.submitted_today = true;
-      }
-      document.getElementById("badge-streak").textContent = "Streak: " + state.streak;
-      await syncStudent(true);
-      alert("Natija bazaga yuborildi.");
-    }
+    $("loginBtn").onclick = async () => {
+      const id = $("studentIdInput").value.trim();
+      if (!id) return;
+      state.student_id = id;
+      state.name = $("studentNameInput").value.trim() || id;
+      state.group_name = $("groupSelect").value;
+      applyTheme(state.group_name);
 
-    async function syncStudent(showError) {
-      if (!API_URL.startsWith("https://")) return;
+      const local = loadLocal(id);
+      if (local) {
+        state.streak = Number(local.streak || 0);
+        state.daily = local.day === todayKey() ? Number(local.daily || 0) : 0;
+        state.weekly = Number(local.weekly || 0);
+        state.monthly = Number(local.monthly || 0);
+        state.mastered = Array.isArray(local.mastered) ? local.mastered : [];
+      }
+
+      await loadRemoteData();
+      rebuildQueue();
+      $("loginCard").classList.add("hidden");
+      $("mainApp").classList.remove("hidden");
+      renderQuestion();
+      await syncProgress(false);
+    };
+
+    $("switchUserBtn").onclick = () => {
+      $("mainApp").classList.add("hidden");
+      $("loginCard").classList.remove("hidden");
+    };
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        renderQuestion();
+      };
+    });
+
+    $("submitBtn").onclick = async () => {
+      await syncProgress(true);
+      $("toast").textContent = "Natija Google Sheets’ga yuborildi";
+      $("toast").className = "toast ok";
+    };
+
+    $("statsBtn").onclick = async () => {
+      $("statsCard").classList.toggle("hidden");
+      if ($("statsCard").classList.contains("hidden")) return;
       try {
-        await fetch(API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        });
-      } catch (e) {
-        if (showError) alert("Sinхronlashda xato: " + e.message);
+        const res = await apiGet({ action: "group_status", group: state.group_name });
+        if (!res || !res.ok) throw new Error();
+        $("statsMeta").textContent = `${res.group} — yangilandi`;
+        $("stTotal").textContent = res.total;
+        $("stSubmitted").textContent = res.submitted;
+        $("stPending").textContent = res.pending;
+      } catch {
+        $("statsMeta").textContent = "Ma’lumot olib bo‘lmadi (API_URL yoki Sheet’ni tekshiring)";
       }
-    }
+    };
 
-    function toggleAdmin() {
-      document.getElementById("admin-box").classList.toggle("hidden");
-    }
+    $("adminToggleBtn").onclick = () => {
+      $("adminCard").classList.toggle("hidden");
+      $("vocabDayInput").value = todayKey();
+    };
 
-    async function loadAdminStats() {
-      const code = document.getElementById("admin-code").value.trim();
-      if (code !== ADMIN_CODE) {
-        return alert("Admin kodi noto‘g‘ri.");
+    $("saveVocabBtn").onclick = async () => {
+      if ($("adminCodeInput").value.trim() !== ADMIN_CODE) {
+        $("adminToast").textContent = "ADMIN_CODE noto‘g‘ri";
+        $("adminToast").className = "toast err";
+        return;
       }
-      const resBox = document.getElementById("admin-result");
-      resBox.textContent = "Yuklanmoqda...";
-      try {
-        const groups = ["Friends don't lie", "BB"];
-        const lines = [];
-        for (const g of groups) {
-          const url = `${API_URL}?action=group_status&group=${encodeURIComponent(g)}`;
-          const r = await fetch(url);
-          const data = await r.json();
-          lines.push(`<b>${g}</b>: ${data.submitted}/${data.total} topshirdi (pending: ${data.pending})`);
+      const lines = $("vocabLinesInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+      const words = lines.map(line => {
+        const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
+        return { word, pos, meaning_uz, synonym_en, paraphrase };
+      }).filter(w => w.word && w.meaning_uz);
+
+      const day = $("vocabDayInput").value.trim() || todayKey();
+      const title = $("passageTitleInput").value.trim() || "Daily Passage";
+      const text = $("passageTextInput").value.trim();
+
+      const res = await apiPost({
+        action: "add_vocab_pack",
+        day,
+        group_name: state.group_name,
+        title,
+        text,
+        words
+      });
+
+      if (res && res.ok) {
+        state.passage = { day, title, text };
+        if (words.length >= 4) {
+          state.words = words;
+          state.mastered = [];
+          rebuildQueue();
+          renderQuestion();
         }
-        resBox.innerHTML = lines.join("<br>");
-      } catch (e) {
-        resBox.textContent = "Ma’lumot olib bo‘lmadi.";
+        $("adminToast").textContent = `Saqlandi: ${res.added_words} ta so‘z`;
+        $("adminToast").className = "toast ok";
+      } else {
+        $("adminToast").textContent = "Saqlashda xato";
+        $("adminToast").className = "toast err";
       }
-    }
-
-    applyGroupTheme();
+    };
   </script>
 </body>
 </html>
