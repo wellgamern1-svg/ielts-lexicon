@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Lexicon</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --card: rgba(18, 30, 48, 0.88);
+      --text: #eef5ff;
+      --muted: #9eb3cc;
+      --accent: #67d4ff;
+      --accent-2: #9bf6ff;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(103, 212, 255, 0.18), transparent 55%),
+        linear-gradient(180deg, #09101c 0%, #112036 65%, #182c47 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+    body.theme-st {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(235, 58, 74, 0.22), transparent 55%),
+        linear-gradient(180deg, #120912 0%, #24101d 70%, #140b14 100%);
+    }
+    body.theme-bb {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(34, 197, 94, 0.2), transparent 55%),
+        linear-gradient(180deg, #0a1410 0%, #11261d 70%, #09140f 100%);
+    }
+    .forest {
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.35;
+      background:
+        linear-gradient(135deg, transparent 48%, #060b13 49%),
+        linear-gradient(225deg, transparent 48%, #060b13 49%);
+      background-size: 48px 90px;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+    h1, h2, h3 { margin: 0 0 8px; }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    input, select {
+      background: rgba(8, 15, 26, 0.75);
+      color: var(--text);
+    }
+    button {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #061321;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .hidden { display: none; }
+    .word-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 10px 0;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="forest"></div>
+  <div class="wrap">
+    <div class="card">
+      <h1>Winter Lexicon</h1>
+      <p>Kunlik lug‘at mashqlari, streak va guruh monitoringi.</p>
+      <div id="login-box">
+        <label>Login ID</label>
+        <input id="student-id" placeholder="Masalan: STU-101" />
+        <label>Ism familiya</label>
+        <input id="student-name" placeholder="O‘quvchi ismi" />
+        <label>Guruh</label>
+        <select id="group-select" onchange="applyGroupTheme()">
+          <option value="Friends don't lie">Friends don't lie</option>
+          <option value="BB">BB</option>
+        </select>
+        <button onclick="login()">Kirish</button>
+      </div>
+
+      <div id="app-box" class="hidden">
+        <div class="row" style="align-items:center; justify-content:space-between;">
+          <div>
+            <span class="pill" id="badge-id"></span>
+            <span class="pill" id="badge-group"></span>
+          </div>
+          <span class="pill" id="badge-streak">Streak: 0</span>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <button class="secondary" style="flex:1" onclick="setMode('speed')">Speed Match</button>
+          <button class="secondary" style="flex:1" onclick="setMode('paraphrase')">Paraphrase</button>
+          <button class="secondary" style="flex:1" onclick="setMode('synonyms')">Synonyms</button>
+        </div>
+
+        <div class="word-box">
+          <div id="mode-label" class="pill">Speed Match</div>
+          <h2 id="term-text" style="margin-top:8px;">ubiquitous</h2>
+          <p id="hint-text">Present everywhere at the same time</p>
+          <div class="row" id="options-box"></div>
+        </div>
+
+        <button onclick="submitDaily()">Kunlik natijani yuborish</button>
+        <button class="secondary" onclick="toggleAdmin()">Admin monitoring</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="admin-box">
+      <h3>Admin monitoring</h3>
+      <label>Admin kodi</label>
+      <input id="admin-code" type="password" placeholder="Belgilanган kodni kiriting" />
+      <button onclick="loadAdminStats()">Statistikani ko‘rish</button>
+      <div id="admin-result" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="footer">@alisherShoniyozov</div>
+  </div>
+
+  <script>
+    const API_URL = "[https://script.google.com/macros/s/.../exec](https://script.google.com/macros/s/.../exec)";
+    const ADMIN_CODE = "lexicon2026";
+
+    const BANK = [
+      { term: "ubiquitous", hint: "Present everywhere", answer: "keng tarqalgan", opts: ["keng tarqalgan", "kam uchraydigan", "tasodifiy"] },
+      { term: "mitigate", hint: "Make less severe", answer: "yumshatmoq", opts: ["kuchaytirmoq", "yumshatmoq", "bekor qilmoq"] },
+      { term: "corroborate", hint: "Confirm or support", answer: "tasdiqlamoq", opts: ["shubhalanmoq", "tasdiqlamoq", "yashirmoq"] }
+    ];
+
+    let state = {
+      student_id: "",
+      tg_id: "",
+      name: "",
+      group_name: "Friends don't lie",
+      streak: 0,
+      daily: 0,
+      weekly: 0,
+      monthly: 0,
+      submitted_today: false,
+      mode: "speed",
+      idx: 0
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) {
+        state.tg_id = String(u.id || "");
+        document.getElementById("student-name").value = [u.first_name, u.last_name].filter(Boolean).join(" ");
+      }
+    }
+
+    function applyGroupTheme() {
+      const g = document.getElementById("group-select").value;
+      document.body.classList.remove("theme-st", "theme-bb");
+      if (g === "Friends don't lie") document.body.classList.add("theme-st");
+      if (g === "BB") document.body.classList.add("theme-bb");
+    }
+
+    function login() {
+      const id = document.getElementById("student-id").value.trim();
+      const name = document.getElementById("student-name").value.trim() || id;
+      const group = document.getElementById("group-select").value;
+      if (!id) return alert("Login ID kiriting.");
+
+      state.student_id = id;
+      state.name = name;
+      state.group_name = group;
+      applyGroupTheme();
+
+      document.getElementById("login-box").classList.add("hidden");
+      document.getElementById("app-box").classList.remove("hidden");
+      document.getElementById("badge-id").textContent = id;
+      document.getElementById("badge-group").textContent = group;
+      renderQuestion();
+      syncStudent(false);
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById("mode-label").textContent =
+        m === "speed" ? "Speed Match" : m === "paraphrase" ? "Paraphrase" : "Synonyms";
+      state.idx = (state.idx + 1) % BANK.length;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = BANK[state.idx % BANK.length];
+      document.getElementById("term-text").textContent = item.term;
+      document.getElementById("hint-text").textContent =
+        state.mode === "synonyms" ? "Closest meaning:" : item.hint;
+
+      const box = document.getElementById("options-box");
+      box.innerHTML = "";
+      item.opts.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "secondary";
+        btn.style.flex = "1";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === item.answer) {
+            state.daily += 10;
+            state.weekly += 10;
+            state.monthly += 10;
+            alert("To‘g‘ri! +10");
+          } else {
+            alert("Qayta urinib ko‘ring.");
+          }
+          state.idx = (state.idx + 1) % BANK.length;
+          renderQuestion();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    async function submitDaily() {
+      if (!state.submitted_today) {
+        state.streak += 1;
+        state.submitted_today = true;
+      }
+      document.getElementById("badge-streak").textContent = "Streak: " + state.streak;
+      await syncStudent(true);
+      alert("Natija bazaga yuborildi.");
+    }
+
+    async function syncStudent(showError) {
+      if (!API_URL.startsWith("https://")) return;
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+      } catch (e) {
+        if (showError) alert("Sinхronlashda xato: " + e.message);
+      }
+    }
+
+    function toggleAdmin() {
+      document.getElementById("admin-box").classList.toggle("hidden");
+    }
+
+    async function loadAdminStats() {
+      const code = document.getElementById("admin-code").value.trim();
+      if (code !== ADMIN_CODE) {
+        return alert("Admin kodi noto‘g‘ri.");
+      }
+      const resBox = document.getElementById("admin-result");
+      resBox.textContent = "Yuklanmoqda...";
+      try {
+        const groups = ["Friends don't lie", "BB"];
+        const lines = [];
+        for (const g of groups) {
+          const url = `${API_URL}?action=group_status&group=${encodeURIComponent(g)}`;
+          const r = await fetch(url);
+          const data = await r.json();
+          lines.push(`<b>${g}</b>: ${data.submitted}/${data.total} topshirdi (pending: ${data.pending})`);
+        }
+        resBox.innerHTML = lines.join("<br>");
+      } catch (e) {
+        resBox.textContent = "Ma’lumot olib bo‘lmadi.";
+      }
+    }
+
+    applyGroupTheme();
+  </script>
+</body>
+</html>
