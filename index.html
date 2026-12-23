@@ -720,9 +720,14 @@
       });
     }
 
-    $("loginBtn").onclick = async () => {
+    $("loginBtn").onclick = () => {
       const id = $("studentIdInput").value.trim();
-      if (!id) return;
+      if (!id) {
+        $("studentIdInput").focus();
+        return;
+      }
+
+      // 1. Ma'lumotlarni darhol saqlash va mavzuni qo'llash
       state.student_id = id;
       state.name = $("studentNameInput").value.trim() || id;
       state.group_name = $("groupSelect").value;
@@ -737,14 +742,23 @@
         state.mastered = Array.isArray(local.mastered) ? local.mastered : [];
       }
 
-      await loadRemoteData();
+      // 2. Serverni kutmasdan DARHOL o'yin ekranini ochish
       rebuildQueue();
       $("loginCard").classList.add("hidden");
       $("mainApp").classList.remove("hidden");
       renderQuestion();
-      await syncProgress(false);
-    };
 
+      // 3. Google Sheets bilan orqa fonda ulanish (xato bo'lsa ham ekran qotmaydi)
+      loadRemoteData()
+        .then(() => {
+          rebuildQueue();
+          renderQuestion();
+          return syncProgress(false);
+        })
+        .catch(() => {
+          // Offline rejimda ishlayveradi
+        });
+    };
     $("switchUserBtn").onclick = () => {
       $("mainApp").classList.add("hidden");
       $("loginCard").classList.remove("hidden");
