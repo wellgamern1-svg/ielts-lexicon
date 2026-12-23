@@ -487,4 +487,364 @@
       return [...new Set(
         list
           .map(s => s.replace(/\([^)]*\)/g, "").trim())
-          .filter(s => s && /^[A-Za-z\s'-]+
+          .filter(s => s && /^[A-Za-z\s'-]+$/.test(s))
+      )];
+    }
+
+    function buildDistractorPool(vocabList, excludeWord) {
+      const target = String(excludeWord || "").toLowerCase().trim();
+      const pool = new Set();
+      vocabList.forEach(item => {
+        const w = String(item.word || "").trim();
+        if (w && w.toLowerCase() !== target) pool.add(w);
+        getEnglishSynonyms(item).forEach(syn => {
+          if (syn.toLowerCase() !== target) pool.add(syn);
+        });
+      });
+      return [...pool];
+    }
+
+    function buildFairOptions(correctText, pool, count = 4) {
+      const clean = String(correctText).trim();
+      const distractors = shuffle(
+        pool.filter(x => x.toLowerCase() !== clean.toLowerCase())
+      ).slice(0, count - 1);
+      return shuffle([clean, ...distractors]);
+    }
+
+    async function apiGet(params) {
+      if (!API_URL) return null;
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${API_URL}?${qs}`);
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      if (!API_URL) return null;
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function rebuildQueue() {
+      const pool = state.words.filter(w => !state.mastered.includes(w.word.toLowerCase()));
+      const source = pool.length ? pool : [...state.words];
+      state.queue = shuffle(source);
+      state.currentIndex = 0;
+    }
+
+    function renderHeader() {
+      $("pillId").textContent = state.student_id;
+      $("pillGroup").textContent = state.group_name;
+      $("pillStreak").textContent = `Streak: ${state.streak}`;
+      const done = Math.min(state.mastered.length, state.words.length);
+      $("pillQueue").textContent = `O‘zlashtirildi: ${done}/${state.words.length}`;
+      $("passageTitle").textContent = state.passage.title || "Daily Passage";
+      $("passageText").textContent = state.passage.text || "";
+      const wordCount = (state.passage.text || "").trim().split(/\s+/).filter(Boolean).length;
+      $("passageCount").textContent = `${wordCount} words`;
+      $("stMyDaily").textContent = state.daily;
+    }
+
+    function renderQuestion() {
+      if (!state.queue.length) rebuildQueue();
+      const item = state.queue[state.currentIndex % state.queue.length];
+      state.currentItem = item;
+      state.locked = false;
+
+      $("wordPos").textContent = item.pos || "vocab";
+      const synList = getEnglishSynonyms(item);
+      const synHint = $("synonymsHint");
+
+      $("toast").textContent = "";
+      $("toast").className = "toast";
+
+      let optionsData = [];
+
+      if (state.mode === "speed") {
+        $("modeLabel").textContent = "Speed Match";
+        $("targetWord").textContent = item.word;
+        $("promptHint").textContent = "Eng aniq ma’nosini tanlang:";
+        synHint.textContent = synList.length ? `Synonyms: ${synList.slice(0, 3).join(", ")}` : "";
+        synHint.classList.toggle("hidden", !synList.length);
+
+        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
+        optionsData = shuffle([item, ...others]).map(w => ({
+          label: w.meaning_uz,
+          isCorrect: w.word === item.word
+        }));
+
+      } else if (state.mode === "paraphrase") {
+        $("modeLabel").textContent = "Paraphrase";
+        $("targetWord").textContent = item.paraphrase || `Context: ${item.meaning_uz}`;
+        $("promptHint").textContent = "Bo‘sh o‘ringa mos akademik so‘zni toping:";
+        synHint.classList.add("hidden");
+
+        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
+        optionsData = shuffle([item, ...others]).map(w => ({
+          label: w.word,
+          isCorrect: w.word === item.word
+        }));
+
+      } else if (state.mode === "synonyms") {
+        $("modeLabel").textContent = "Synonyms";
+        $("targetWord").textContent = item.word;
+        $("promptHint").textContent = "Inglizcha sinonimini tanlang:";
+        synHint.classList.add("hidden");
+
+        const correctSyn = synList.length ? shuffle(synList)[0] : item.word;
+        const pool = buildDistractorPool(state.words, item.word).filter(
+          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
+        );
+        const choices = buildFairOptions(correctSyn, pool, 4);
+        optionsData = choices.map(label => ({
+          label,
+          isCorrect: label.toLowerCase() === correctSyn.toLowerCase()
+        }));
+
+      } else {
+        $("modeLabel").textContent = "Odd One Out";
+        $("targetWord").textContent = item.word;
+        $("promptHint").textContent = "Qaysi so‘z sinonim EMAS?";
+        synHint.classList.add("hidden");
+
+        const validSyns = synList.length >= 3
+          ? shuffle(synList).slice(0, 3)
+          : [item.word, ...synList].slice(0, 3);
+
+        const foreignPool = buildDistractorPool(state.words, item.word).filter(
+          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
+        );
+        const oddWord = foreignPool.length ? shuffle(foreignPool)[0] : "unrelated";
+
+        optionsData = shuffle([
+          ...validSyns.map(label => ({ label, isCorrect: false })),
+          { label: oddWord, isCorrect: true }
+        ]);
+      }
+
+      const box = $("optionsBox");
+      box.innerHTML = "";
+      optionsData.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.type = "button";
+        btn.textContent = opt.label;
+        btn.onclick = () => handleAnswer(btn, opt.isCorrect);
+        box.appendChild(btn);
+      });
+
+      renderHeader();
+    }
+
+    function handleAnswer(btn, isCorrect) {
+      if (state.locked) return;
+      if (isCorrect) {
+        state.locked = true;
+        btn.classList.add("ok");
+        state.daily += 1;
+        state.weekly += 1;
+        state.monthly += 1;
+        if (!state.mastered.includes(state.currentItem.word.toLowerCase())) {
+          state.mastered.push(state.currentItem.word.toLowerCase());
+        }
+        state.queue.splice(state.currentIndex, 1);
+        $("toast").textContent = "To‘g‘ri";
+        $("toast").className = "toast ok";
+        saveLocal();
+        renderHeader();
+        setTimeout(() => {
+          if (!state.queue.length) rebuildQueue();
+          renderQuestion();
+        }, 420);
+      } else {
+        btn.classList.add("err");
+        const card = $("gameCard");
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        $("toast").textContent = "Qayta urining";
+        $("toast").className = "toast err";
+        setTimeout(() => btn.classList.remove("err"), 450);
+      }
+    }
+
+    async function loadRemoteData() {
+      try {
+        const st = await apiGet({ action: "student_state", student_id: state.student_id });
+        if (st && st.ok && st.found && st.student) {
+          const s = st.student;
+          state.streak = Math.max(state.streak, Number(s.streak || 0));
+          state.daily = Math.max(state.daily, Number(s.daily || 0));
+          state.weekly = Math.max(state.weekly, Number(s.weekly || 0));
+          state.monthly = Math.max(state.monthly, Number(s.monthly || 0));
+          state.submitted_today = Boolean(s.submitted_today);
+          if (s.state && Array.isArray(s.state.mastered)) {
+            state.mastered = Array.from(new Set([...state.mastered, ...s.state.mastered]));
+          }
+        }
+        const vp = await apiGet({ action: "vocab_pack", day: todayKey(), group: state.group_name });
+        if (vp && vp.ok && Array.isArray(vp.words) && vp.words.length >= 4) {
+          state.words = vp.words;
+          if (vp.passage && vp.passage.text) state.passage = vp.passage;
+        }
+      } catch {
+        // Fallback ishlayveradi
+      }
+    }
+
+    async function syncProgress(submittedToday) {
+      state.submitted_today = submittedToday || state.submitted_today;
+      if (submittedToday && state.streak === 0) state.streak = 1;
+      saveLocal();
+      renderHeader();
+      if (!API_URL) return;
+      try {
+        await apiPost({
+          action: "save_progress",
+          student_id: state.student_id,
+          tg_id: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "",
+          name: state.name || state.student_id,
+          group_name: state.group_name,
+          streak: state.streak,
+          daily: state.daily,
+          weekly: state.weekly,
+          monthly: state.monthly,
+          submitted_today: state.submitted_today,
+          state: { mastered: state.mastered }
+        });
+      } catch {
+        // Server javob bermasa ham lokal holat saqlanadi
+      }
+    }
+
+    $("loginBtn").onclick = () => {
+      const id = $("studentIdInput").value.trim();
+      if (!id) {
+        $("studentIdInput").focus();
+        return;
+      }
+
+      state.student_id = id;
+      state.name = $("studentNameInput").value.trim() || id;
+      state.group_name = $("groupSelect").value;
+      applyTheme(state.group_name);
+
+      const local = loadLocal(id);
+      if (local) {
+        state.streak = Number(local.streak || 0);
+        state.daily = local.day === todayKey() ? Number(local.daily || 0) : 0;
+        state.weekly = Number(local.weekly || 0);
+        state.monthly = Number(local.monthly || 0);
+        state.mastered = Array.isArray(local.mastered) ? local.mastered : [];
+      }
+
+      // Darhol o'yin ekranini ochamiz
+      rebuildQueue();
+      $("loginCard").classList.add("hidden");
+      $("mainApp").classList.remove("hidden");
+      renderQuestion();
+
+      // Google Sheets bilan orqa fonda ulanamiz
+      loadRemoteData()
+        .then(() => {
+          rebuildQueue();
+          renderQuestion();
+          return syncProgress(false);
+        })
+        .catch(() => {
+          // Offline rejimda ham ishlayveradi
+        });
+    };
+
+    $("switchUserBtn").onclick = () => {
+      $("mainApp").classList.add("hidden");
+      $("loginCard").classList.remove("hidden");
+    };
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        renderQuestion();
+      };
+    });
+
+    $("submitBtn").onclick = async () => {
+      await syncProgress(true);
+      $("toast").textContent = "Natija Google Sheets’ga yuborildi";
+      $("toast").className = "toast ok";
+    };
+
+    $("statsBtn").onclick = async () => {
+      $("statsCard").classList.toggle("hidden");
+      if ($("statsCard").classList.contains("hidden")) return;
+      try {
+        const res = await apiGet({ action: "group_status", group: state.group_name });
+        if (!res || !res.ok) throw new Error();
+        $("statsMeta").textContent = `${res.group} — yangilandi`;
+        $("stTotal").textContent = res.total;
+        $("stSubmitted").textContent = res.submitted;
+        $("stPending").textContent = res.pending;
+      } catch {
+        $("statsMeta").textContent = "Ma’lumot olib bo‘lmadi (API_URL yoki Sheet’ni tekshiring)";
+      }
+    };
+
+    $("adminToggleBtn").onclick = () => {
+      $("adminCard").classList.toggle("hidden");
+      $("vocabDayInput").value = todayKey();
+    };
+
+    $("saveVocabBtn").onclick = async () => {
+      if ($("adminCodeInput").value.trim() !== ADMIN_CODE) {
+        $("adminToast").textContent = "ADMIN_CODE noto‘g‘ri";
+        $("adminToast").className = "toast err";
+        return;
+      }
+      const lines = $("vocabLinesInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+      const words = lines.map(line => {
+        const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
+        return { word, pos, meaning_uz, synonym_en, paraphrase };
+      }).filter(w => w.word && w.meaning_uz);
+
+      const day = $("vocabDayInput").value.trim() || todayKey();
+      const title = $("passageTitleInput").value.trim() || "Daily Passage";
+      const text = $("passageTextInput").value.trim();
+
+      try {
+        const res = await apiPost({
+          action: "add_vocab_pack",
+          day,
+          group_name: state.group_name,
+          title,
+          text,
+          words
+        });
+
+        if (res && res.ok) {
+          state.passage = { day, title, text };
+          if (words.length >= 4) {
+            state.words = words;
+            state.mastered = [];
+            rebuildQueue();
+            renderQuestion();
+          }
+          $("adminToast").textContent = `Saqlandi: ${res.added_words} ta so‘z`;
+          $("adminToast").className = "toast ok";
+        } else {
+          $("adminToast").textContent = "Saqlashda xato";
+          $("adminToast").className = "toast err";
+        }
+      } catch {
+        $("adminToast").textContent = "Server bilan ulanishda xato";
+        $("adminToast").className = "toast err";
+      }
+    };
+  </script>
+</body>
+</html>
