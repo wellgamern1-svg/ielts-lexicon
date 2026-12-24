@@ -17,9 +17,43 @@
       --line: rgba(255, 255, 255, 0.16);
       --accent: #ffffff;
       --accent-ink: #002b66;
+      --glow: transparent;
       --ok: #38d39f;
       --err: #ff6b6b;
       --radius: 16px;
+    }
+
+    /* 1. DEFAULT STATE (BEFORE LOGIN) */
+    body.theme-default {
+      background: linear-gradient(180deg, #002b66 0%, #001f4d 100%);
+    }
+
+    /* 2. BREAKING BAD THEME */
+    body.theme-breaking-bad {
+      --bg: #0b1610;
+      --bg-dark: #050a07;
+      --surface: rgba(14, 34, 22, 0.88);
+      --surface-2: rgba(24, 58, 36, 0.9);
+      --muted: #9ec4a8;
+      --line: rgba(57, 255, 20, 0.28);
+      --accent: #39ff14;
+      --accent-ink: #051409;
+      --glow: 0 0 18px rgba(41, 163, 41, 0.35);
+      background: radial-gradient(circle at 50% 0%, #1f6032 0%, #0b1610 52%, #050a07 100%);
+    }
+
+    /* 3. FRIENDS DON'T LIE THEME (STRANGER THINGS) */
+    body.theme-friends-dont-lie {
+      --bg: #0b0c10;
+      --bg-dark: #1a0b0e;
+      --surface: rgba(24, 10, 16, 0.88);
+      --surface-2: rgba(42, 14, 22, 0.9);
+      --muted: #c9a7b0;
+      --line: rgba(229, 9, 20, 0.34);
+      --accent: #e50914;
+      --accent-ink: #ffffff;
+      --glow: 0 0 18px rgba(229, 9, 20, 0.38);
+      background: radial-gradient(circle at 20% 0%, #3d0914 0%, #12080d 50%, #0b0c10 100%);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,13 +61,69 @@
     body {
       margin: 0;
       font-family: 'Inter', system-ui, sans-serif;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-dark) 100%);
       color: var(--ink);
       min-height: 100vh;
       padding: 16px 14px 36px;
+      transition: background 0.6s ease, color 0.4s ease;
+      overflow-x: hidden;
     }
 
-    .app { max-width: 640px; margin: 0 auto; }
+    /* Background Effects Layer (Zero Interference) */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.theme-breaking-bad #bgCanvas,
+    body.theme-friends-dont-lie #bgCanvas {
+      opacity: 1;
+    }
+
+    .bb-fog {
+      position: fixed;
+      left: -20%;
+      right: -20%;
+      bottom: -40px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(41, 163, 41, 0.32) 0%, rgba(31, 96, 50, 0.14) 45%, transparent 75%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    body.theme-breaking-bad .bb-fog {
+      opacity: 1;
+      animation: fogRise 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogRise {
+      0% { transform: translateY(10px) scaleX(1); opacity: 0.7; }
+      100% { transform: translateY(-28px) scaleX(1.08); opacity: 1; }
+    }
+
+    @keyframes stFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 8px rgba(229, 9, 20, 0.75), 0 0 20px rgba(229, 9, 20, 0.35);
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.88;
+      }
+    }
+
+    body.theme-friends-dont-lie .brand {
+      animation: stFlicker 5.5s infinite;
+    }
+
+    .app { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
 
     .logo-header {
       text-align: center;
@@ -42,25 +132,50 @@
       margin-bottom: 16px;
     }
 
-    .logo-svg {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 8px;
-      display: block;
-    }
+    .logo-svg { width: 62px; height: 62px; margin: 0 auto 8px; display: block; }
 
     .brand {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.06em;
       margin: 0;
+      transition: text-shadow 0.4s ease;
     }
 
-    .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-      letter-spacing: 0.04em;
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+
+    /* Periodic Table Badges for BB */
+    .bb-badges {
+      display: none;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    body.theme-breaking-bad .bb-badges { display: flex; }
+
+    .el-box {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid #39ff14;
+      background: rgba(31, 96, 50, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
+      position: relative;
+    }
+    .el-box span {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 7px;
+      color: #f4c430;
+      font-weight: 700;
     }
 
     .topbar-mini {
@@ -79,6 +194,7 @@
       padding: 5px 12px;
       font-size: 12px;
       font-weight: 600;
+      box-shadow: var(--glow);
     }
 
     .card {
@@ -87,10 +203,10 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), var(--glow);
+      backdrop-filter: blur(6px);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
-
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     input, textarea {
       width: 100%;
@@ -115,17 +231,19 @@
       font-weight: 600;
       background: var(--surface-2);
       color: var(--ink);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.2s ease;
     }
 
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:active { transform: scale(0.97); }
+    body.theme-breaking-bad button:active { box-shadow: 0 0 16px rgba(57, 255, 20, 0.7); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
       font-weight: 700;
+      box-shadow: var(--glow);
     }
 
     .passage-list { display: grid; gap: 10px; }
@@ -141,25 +259,31 @@
       gap: 10px;
     }
 
-    .passage-item.locked { opacity: 0.52; }
+    .passage-item.locked { opacity: 0.5; }
     .passage-item.done { border-color: var(--ok); }
 
     .p-title { font-weight: 700; font-size: 15px; }
     .p-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .progress-wrap {
-      background: rgba(0, 0, 0, 0.18);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       margin-bottom: 14px;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      margin-bottom: 6px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
     }
+
+    .progress-title { font-size: 14px; font-weight: 700; }
+    .progress-pct { font-size: 13px; font-weight: 700; color: var(--ok); }
+    .progress-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
 
     .progress-track {
       height: 9px;
@@ -173,7 +297,7 @@
       width: 0%;
       background: linear-gradient(90deg, #4ea8ff, var(--ok));
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
     .modes {
@@ -184,10 +308,10 @@
     }
 
     .mode-btn { padding: 9px 6px; font-size: 12px; }
-    .mode-btn.active { background: #fff; color: #002b66; }
+    .mode-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     .target-word {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       margin: 6px 0 8px;
       letter-spacing: -0.02em;
@@ -195,8 +319,8 @@
 
     .options { display: grid; gap: 9px; }
     .opt { text-align: left; padding: 13px 14px; font-weight: 500; background: rgba(255,255,255,0.06); }
-    .opt.ok { border-color: var(--ok); background: rgba(56, 211, 159, 0.2); color: var(--ok); }
-    .opt.err { border-color: var(--err); background: rgba(255, 107, 107, 0.2); color: var(--err); }
+    .opt.ok { border-color: var(--ok); background: rgba(56, 211, 159, 0.22); color: var(--ok); }
+    .opt.err { border-color: var(--err); background: rgba(255, 107, 107, 0.22); color: var(--err); }
 
     .toast { min-height: 20px; font-size: 13px; font-weight: 600; margin-top: 10px; }
     .toast.ok { color: var(--ok); }
@@ -215,11 +339,14 @@
 
     @media (max-width: 520px) {
       .modes { grid-template-columns: repeat(2, 1fr); }
-      .target-word { font-size: 26px; }
+      .target-word { font-size: 25px; }
     }
   </style>
 </head>
-<body>
+<body class="theme-default">
+  <div class="bb-fog"></div>
+  <canvas id="bgCanvas"></canvas>
+
   <div class="app">
     <div class="logo-header">
       <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -229,6 +356,10 @@
       </svg>
       <h1 class="brand">IELTS UPGRADED</h1>
       <div class="subtitle">Academic Vocabulary &amp; Passage Practice</div>
+      <div class="bb-badges">
+        <div class="el-box"><span>35</span>Br</div>
+        <div class="el-box"><span>56</span>Ba</div>
+      </div>
     </div>
 
     <!-- LOGIN -->
@@ -277,14 +408,14 @@
     <section id="gameView" class="hidden">
       <div class="topbar-mini">
         <button id="backToPassagesBtn" type="button">← Passages’ga qaytish</button>
-        <span class="pill" id="activePassageBadge">Passage</span>
       </div>
 
       <div class="progress-wrap">
         <div class="progress-meta">
-          <strong id="progressPercent">0%</strong>
-          <span id="progressDetail">0 / 0 ta so‘z · 0 ta qoldi</span>
+          <div class="progress-title" id="progressPassageName">Passage</div>
+          <div class="progress-pct" id="progressPercent">0%</div>
         </div>
+        <div class="progress-sub" id="progressDetail">0 / 0 ta so‘z</div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -324,8 +455,6 @@
       group_name: "",
       streak: 0,
       daily: 0,
-      weekly: 0,
-      monthly: 0,
       passages: [],
       completedPassages: [],
       activePassage: null,
@@ -337,6 +466,90 @@
       locked: false
     };
 
+    /* ================= DYNAMIC THEME & 60FPS CANVAS ================= */
+    const canvas = $("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let currentTheme = "default";
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function applyGroupTheme(groupName) {
+      const g = String(groupName || "").trim().toLowerCase();
+      document.body.classList.remove("theme-default", "theme-breaking-bad", "theme-friends-dont-lie");
+      particles = [];
+
+      if (!g) {
+        currentTheme = "default";
+        document.body.classList.add("theme-default");
+        return;
+      }
+
+      if (g.includes("breaking") || g === "bb") {
+        currentTheme = "bb";
+        document.body.classList.add("theme-breaking-bad");
+        for (let i = 0; i < 38; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 5 + 2,
+            s: Math.random() * 0.9 + 0.35,
+            d: Math.random() * 0.4 - 0.2
+          });
+        }
+      } else {
+        currentTheme = "stranger";
+        document.body.classList.add("theme-friends-dont-lie");
+        for (let i = 0; i < 42; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.6 + 0.8,
+            s: Math.random() * 0.55 + 0.2,
+            d: Math.random() * 0.7 - 0.35
+          });
+        }
+      }
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (currentTheme === "bb") {
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(57, 255, 20, 0.08)";
+          ctx.strokeStyle = "rgba(57, 255, 20, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.fill();
+          ctx.stroke();
+          p.y -= p.s * 1.25;
+          p.x += p.d;
+          if (p.y < -12) { p.y = canvas.height + 12; p.x = Math.random() * canvas.width; }
+        });
+      } else if (currentTheme === "stranger") {
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 60, 75, 0.36)";
+          ctx.fill();
+          p.y += p.s * 0.65;
+          p.x += p.d;
+          if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+        });
+      }
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* ================= APP HELPERS ================= */
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -427,7 +640,6 @@
       state.activePassage = p;
       state.words = p.words;
       if (!state.masteredMap[p.id]) state.masteredMap[p.id] = [];
-      $("activePassageBadge").textContent = p.title;
       $("passagesView").classList.add("hidden");
       $("gameView").classList.remove("hidden");
       rebuildQueue();
@@ -444,11 +656,11 @@
       const doneArr = state.masteredMap[state.activePassage.id] || [];
       const total = state.words.length;
       const done = Math.min(doneArr.length, total);
-      const left = Math.max(total - done, 0);
       const pct = total ? Math.round((done / total) * 100) : 0;
 
+      $("progressPassageName").textContent = state.activePassage.title;
       $("progressPercent").textContent = `${pct}%`;
-      $("progressDetail").textContent = `${done} / ${total} ta so‘z · ${left} ta qoldi`;
+      $("progressDetail").textContent = `${done} / ${total} ta so‘z bajarildi`;
       $("progressFill").style.width = `${pct}%`;
 
       if (total > 0 && done >= total && !state.completedPassages.includes(state.activePassage.id)) {
@@ -456,6 +668,16 @@
         saveLocal();
         $("gameToast").textContent = "🎉 Passage 100% tugatildi! Keyingi passage ochildi.";
         $("gameToast").className = "toast ok";
+        apiPost({
+          action: "save_progress",
+          student_id: state.student_id,
+          name: state.name,
+          group_name: state.group_name,
+          streak: state.streak,
+          daily: state.daily,
+          submitted_today: false,
+          state: { completedPassages: state.completedPassages, masteredMap: state.masteredMap }
+        }).catch(() => {});
       }
     }
 
@@ -467,15 +689,18 @@
       $("gameToast").textContent = "";
 
       const syns = String(item.synonym_en || "").split(",").map(s => s.trim()).filter(Boolean);
+      let activeMode = state.mode;
+      if (activeMode === "odd_one_out" && syns.length < 3) activeMode = "speed";
+
       let options = [];
 
-      if (state.mode === "speed" || state.mode === "synonyms") {
-        $("modeLabel").textContent = state.mode === "speed" ? "Speed Match" : "Synonyms";
+      if (activeMode === "speed" || activeMode === "synonyms") {
+        $("modeLabel").textContent = activeMode === "speed" ? "Speed Match" : "Synonyms";
         $("targetWord").textContent = item.word;
         $("promptHint").textContent = "To‘g‘ri sinonim / ma’noni tanlang:";
         const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
         options = shuffle([item, ...others]).map(w => ({ label: w.synonym_en || w.meaning_uz, ok: w.word === item.word }));
-      } else if (state.mode === "paraphrase") {
+      } else if (activeMode === "paraphrase") {
         $("modeLabel").textContent = "Paraphrase";
         $("targetWord").textContent = item.synonym_en || item.meaning_uz;
         $("promptHint").textContent = "Yuqoridagi izohga mos FOCUS so‘zni tanlang:";
@@ -536,11 +761,14 @@
         state.name = res.name;
         state.group_name = res.group_name;
 
+        applyGroupTheme(state.group_name);
+
         const loc = loadLocal(state.student_id);
-        state.completedPassages = loc.completedPassages || [];
-        state.masteredMap = loc.masteredMap || {};
-        state.daily = loc.daily || 0;
-        state.streak = loc.streak || 0;
+        const srv = res.state || {};
+        state.completedPassages = Array.from(new Set([...(loc.completedPassages || []), ...(srv.completedPassages || [])]));
+        state.masteredMap = Object.assign({}, srv.masteredMap || {}, loc.masteredMap || {});
+        state.daily = Math.max(Number(loc.daily || 0), Number(res.daily || 0));
+        state.streak = Math.max(Number(loc.streak || 0), Number(res.streak || 0));
 
         $("pillUser").textContent = state.name;
         $("pillGroup").textContent = state.group_name;
@@ -564,7 +792,11 @@
       }
     };
 
-    $("logoutBtn").onclick = () => location.reload();
+    $("logoutBtn").onclick = () => {
+      applyGroupTheme("");
+      location.reload();
+    };
+
     $("backToPassagesBtn").onclick = () => {
       $("gameView").classList.add("hidden");
       $("passagesView").classList.remove("hidden");
@@ -591,7 +823,7 @@
         streak: state.streak,
         daily: state.daily,
         submitted_today: true,
-        state: { completedPassages: state.completedPassages }
+        state: { completedPassages: state.completedPassages, masteredMap: state.masteredMap }
       });
       $("gameToast").textContent = "Natija yuborildi!";
       $("gameToast").className = "toast ok";
@@ -606,7 +838,7 @@
       const title = $("passageTitleInput").value.trim() || `Passage ${state.passages.length + 1}`;
       const words = parseSmartVocab($("vocabLinesInput").value);
       if (words.length < 4) { $("adminToast").textContent = "Kamida 4 ta so‘z kiriting"; $("adminToast").className = "toast err"; return; }
-      const res = await apiPost({ action: "add_vocab_pack", day: todayKey(), group_name: "", title, text: $("passageTextInput").value.trim(), words });
+      const res = await apiPost({ action: "add_vocab_pack", day: todayKey(), title, text: $("passageTextInput").value.trim(), words });
       if (res && res.ok) {
         $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z!`;
         $("adminToast").className = "toast ok";
