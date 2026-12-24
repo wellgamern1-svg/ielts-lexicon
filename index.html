@@ -3,161 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Lexicon — IELTS Vocabulary</title>
+  <title>IELTS UPGRADED — Vocabulary</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-2: #efece6;
-      --ink: #17191c;
-      --muted: #5c626b;
-      --line: #ded9cf;
-      --accent: #1f4e46;
-      --accent-soft: #e6efed;
-      --ok: #1f6f43;
-      --err: #9e2a2b;
-      --radius: 14px;
-    }
-
-    body[data-theme="bb"] {
-      --bg: #121518;
-      --surface: #191d22;
-      --surface-2: #22272e;
-      --ink: #eef1f4;
-      --muted: #9aa2ad;
-      --line: #2d343e;
-      --accent: #c8a96e;
-      --accent-soft: rgba(200, 169, 110, 0.14);
-      --ok: #4ea874;
-      --err: #d96b6b;
+      --bg: #002b66;
+      --bg-dark: #001f4d;
+      --surface: #0a3878;
+      --surface-2: #12468f;
+      --ink: #ffffff;
+      --muted: #b8c9e0;
+      --line: rgba(255, 255, 255, 0.16);
+      --accent: #ffffff;
+      --accent-ink: #002b66;
+      --ok: #38d39f;
+      --err: #ff6b6b;
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-dark) 100%);
       color: var(--ink);
       min-height: 100vh;
       padding: 16px 14px 36px;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .app { max-width: 640px; margin: 0 auto; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      padding-bottom: 14px;
+    .logo-header {
+      text-align: center;
+      padding: 14px 0 18px;
       border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .logo-svg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+      display: block;
     }
 
     .brand {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 36px;
-      line-height: 1;
-      letter-spacing: -0.02em;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       margin: 0;
     }
 
     .subtitle {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
+      letter-spacing: 0.04em;
     }
 
-    .pill-row {
+    .topbar-mini {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
       gap: 8px;
-      margin: 14px 0 0;
+      flex-wrap: wrap;
     }
 
     .pill {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .progress-wrap {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin: 12px 0 14px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .progress-meta strong {
-      font-size: 13.5px;
-      color: var(--accent);
-    }
-
-    .progress-meta span {
-      color: var(--muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), #2e7d6b);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    body[data-theme="bb"] .progress-fill {
-      background: linear-gradient(90deg, #b8924f, #e0c588);
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.35) 50%,
-        transparent 75%
-      );
-      animation: shimmer 2.2s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .card {
@@ -166,26 +87,24 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
 
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 12px;
       font-size: 14px;
       font-family: inherit;
     }
 
-    textarea { min-height: 150px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
+    textarea { min-height: 120px; resize: vertical; }
 
     button {
       cursor: pointer;
@@ -194,213 +113,171 @@
       padding: 11px 14px;
       font-size: 13.5px;
       font-weight: 600;
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--ink);
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-ink);
       border-color: var(--accent);
+      font-weight: 700;
     }
 
-    body[data-theme="bb"] .btn-primary {
-      color: #121518;
+    .passage-list { display: grid; gap: 10px; }
+
+    .passage-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .passage-item.locked { opacity: 0.52; }
+    .passage-item.done { border-color: var(--ok); }
+
+    .p-title { font-weight: 700; font-size: 15px; }
+    .p-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .progress-wrap {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ea8ff, var(--ok));
+      border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
     .modes {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
-    .mode-btn {
-      padding: 10px 8px;
-      font-size: 12.5px;
-    }
-
-    .mode-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .passage-box {
-      background: var(--surface-2);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    .passage-title {
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .word-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .pos {
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
+    .mode-btn { padding: 9px 6px; font-size: 12px; }
+    .mode-btn.active { background: #fff; color: #002b66; }
 
     .target-word {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 38px;
-      line-height: 1.1;
-      margin: 4px 0 8px;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 6px 0 8px;
+      letter-spacing: -0.02em;
     }
 
-    .synonyms-en {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+    .options { display: grid; gap: 9px; }
+    .opt { text-align: left; padding: 13px 14px; font-weight: 500; background: rgba(255,255,255,0.06); }
+    .opt.ok { border-color: var(--ok); background: rgba(56, 211, 159, 0.2); color: var(--ok); }
+    .opt.err { border-color: var(--err); background: rgba(255, 107, 107, 0.2); color: var(--err); }
 
-    .options {
-      display: grid;
-      gap: 9px;
-    }
-
-    .opt {
-      text-align: left;
-      padding: 13px 14px;
-      font-weight: 500;
-    }
-
-    .opt.ok {
-      border-color: var(--ok);
-      background: rgba(31, 111, 67, 0.14);
-      color: var(--ok);
-    }
-
-    .opt.err {
-      border-color: var(--err);
-      background: rgba(158, 42, 43, 0.14);
-      color: var(--err);
-    }
-
-    .shake {
-      animation: shakeX 0.32s ease;
-    }
-
-    @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .toast {
-      min-height: 22px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 10px;
-      color: var(--muted);
-    }
-
+    .toast { min-height: 20px; font-size: 13px; font-weight: 600; margin-top: 10px; }
     .toast.ok { color: var(--ok); }
     .toast.err { color: var(--err); }
 
-    .preview-badge {
-      display: inline-block;
-      margin-bottom: 8px;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .stat {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat strong { display: block; font-size: 18px; }
-    .stat span { font-size: 11.5px; color: var(--muted); }
-
     .footer {
-      margin-top: 20px;
       text-align: center;
-      font-size: 12.5px;
+      margin-top: 22px;
+      font-size: 13px;
       color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
     .hidden { display: none; }
 
-    @media (max-width: 540px) {
+    @media (max-width: 520px) {
       .modes { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .target-word { font-size: 32px; }
+      .target-word { font-size: 26px; }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="topbar">
-      <div>
-        <h1 class="brand">Lexicon</h1>
-        <div class="subtitle">Academic Passage &amp; Vocabulary Practice</div>
-      </div>
-      <button id="switchUserBtn" type="button">Akkaunt</button>
+    <div class="logo-header">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="44" stroke="white" stroke-width="5"/>
+        <path d="M28 58L50 36L72 58" stroke="white" stroke-width="9" stroke-linecap="square"/>
+        <path d="M28 42L50 20L72 42" stroke="white" stroke-width="9" stroke-linecap="square"/>
+      </svg>
+      <h1 class="brand">IELTS UPGRADED</h1>
+      <div class="subtitle">Academic Vocabulary &amp; Passage Practice</div>
     </div>
 
     <!-- LOGIN -->
-    <section id="loginCard" class="card" style="margin-top: 14px;">
-      <h3 style="margin: 0 0 10px;">Kirish</h3>
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="studentIdInput" placeholder="Student ID (masalan: STU-101)" />
-        <input id="studentNameInput" placeholder="Ism (ixtiyoriy)" />
-      </div>
-      <div class="row" style="margin-bottom: 12px;">
-        <select id="groupSelect">
-          <option value="Friends don't lie">Friends don't lie</option>
-          <option value="BB">BB</option>
-        </select>
-      </div>
+    <section id="loginCard" class="card">
+      <h3 style="margin: 0 0 12px;">Tizimga kirish</h3>
+      <input id="studentIdInput" placeholder="Nickname / ID (masalan: Dilafruz)" style="margin-bottom: 10px;" />
+      <input id="studentPasswordInput" type="password" placeholder="3 xonali Parol" style="margin-bottom: 14px;" />
       <button id="loginBtn" class="btn-primary" style="width: 100%;" type="button">Davom etish</button>
+      <div id="loginToast" class="toast err"></div>
     </section>
 
-    <!-- MAIN -->
-    <main id="mainApp" class="hidden">
-      <div class="pill-row">
-        <div class="pill" id="pillId">—</div>
-        <div class="pill" id="pillGroup">—</div>
-        <div class="pill" id="pillStreak">Streak: 0</div>
-        <div class="pill" id="pillQueue">O‘zlashtirildi: 0/0</div>
+    <!-- PASSAGE LIST VIEW -->
+    <section id="passagesView" class="hidden">
+      <div class="topbar-mini">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill" id="pillUser">—</span>
+          <span class="pill" id="pillGroup">—</span>
+          <span class="pill" id="pillStreak">Streak: 0</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="adminToggleBtn" class="hidden" type="button">Admin</button>
+          <button id="logoutBtn" type="button">Chiqish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Passages (Lug‘at to‘plamlari)</h3>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+          Har bir passage lug‘ati alohida. Keyingisiga o‘tish uchun oldingisini 100% tugating.
+        </div>
+        <div id="passageList" class="passage-list"></div>
+      </div>
+
+      <section id="adminCard" class="card hidden">
+        <h3 style="margin: 0 0 10px;">Admin — Yangi Passage qo‘shish</h3>
+        <input id="passageTitleInput" placeholder="Passage nomi (masalan: Passage 1 — Digital Reading)" style="margin-bottom: 8px;" />
+        <textarea id="passageTextInput" placeholder="Qisqa izoh yoki abzats (ixtiyoriy)" style="min-height: 70px; margin-bottom: 8px;"></textarea>
+        <div style="font-size:12px; color:var(--ok); margin-bottom:6px; font-weight:600;" id="parsedCountBadge">0 ta so‘z aniqlandi</div>
+        <textarea id="vocabLinesInput" placeholder="Ro‘yxatni tashlang:&#10;1. pacifier - soother, comforter&#10;2. implication - consequence, effect" style="margin-bottom: 10px;"></textarea>
+        <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Passage’ni saqlash</button>
+        <div id="adminToast" class="toast"></div>
+      </section>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="topbar-mini">
+        <button id="backToPassagesBtn" type="button">← Passages’ga qaytish</button>
+        <span class="pill" id="activePassageBadge">Passage</span>
       </div>
 
       <div class="progress-wrap">
@@ -420,577 +297,322 @@
         <button class="mode-btn" data-mode="odd_one_out" type="button">Odd One Out</button>
       </div>
 
-      <div class="passage-box">
-        <div class="passage-title">
-          <span id="passageTitle">Daily Passage</span>
-          <span id="passageCount">0 words</span>
-        </div>
-        <div id="passageText"></div>
-      </div>
-
-      <section id="gameCard" class="card">
-        <div class="word-head">
-          <span class="pos" id="wordPos">vocab</span>
-          <span style="font-size: 12px; color: var(--muted);" id="modeLabel">Speed Match</span>
-        </div>
+      <div class="card">
+        <div style="font-size:12px; color:var(--muted);" id="modeLabel">Speed Match</div>
         <div class="target-word" id="targetWord">—</div>
-        <div id="synonymsHint" class="synonyms-en hidden"></div>
-        <div id="promptHint" style="font-size: 13.5px; color: var(--muted); margin-bottom: 12px;"></div>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:12px;" id="promptHint"></div>
         <div class="options" id="optionsBox"></div>
-        <div class="toast" id="toast"></div>
-      </section>
-
-      <div class="row" style="margin-bottom: 14px;">
-        <button id="submitBtn" class="btn-primary" style="flex: 1;" type="button">Kunlik natijani yuborish</button>
-        <button id="statsBtn" style="flex: 1;" type="button">Statistikani ko‘rish</button>
-        <button id="adminToggleBtn" type="button">Admin</button>
+        <div id="gameToast" class="toast"></div>
       </div>
 
-      <section id="statsCard" class="card hidden">
-        <h3 style="margin: 0 0 6px;">Guruh statistikasi</h3>
-        <div id="statsMeta" style="font-size: 13px; color: var(--muted);"></div>
-        <div class="stats-grid">
-          <div class="stat"><strong id="stTotal">0</strong><span>Jami</span></div>
-          <div class="stat"><strong id="stSubmitted">0</strong><span>Topshirgan</span></div>
-          <div class="stat"><strong id="stPending">0</strong><span>Kutilmoqda</span></div>
-          <div class="stat"><strong id="stMyDaily">0</strong><span>Mening bugunim</span></div>
-        </div>
-      </section>
+      <button id="submitBtn" class="btn-primary" style="width:100%;" type="button">Kunlik natijani yuborish</button>
+    </section>
 
-      <section id="adminCard" class="card hidden">
-        <h3 style="margin: 0 0 8px;">Admin — Ro‘yxatdan Vocab qo‘shish</h3>
-        <div class="row" style="margin-bottom: 8px;">
-          <input id="adminCodeInput" type="password" placeholder="ADMIN_CODE (LEXICON_ADMIN)" />
-          <input id="vocabDayInput" placeholder="Sana (YYYY-MM-DD)" />
-        </div>
-        <input id="passageTitleInput" placeholder="Passage / Mavzu sarlavhasi (ixtiyoriy)" style="margin-bottom: 8px;" />
-        <textarea id="passageTextInput" placeholder="Qisqa izoh yoki 1 ta abzats passage (ixtiyoriy)" style="min-height: 75px; margin-bottom: 8px;"></textarea>
-        <div class="preview-badge" id="parsedCountBadge">0 ta so‘z aniqlandi</div>
-        <textarea id="vocabLinesInput" placeholder="Ro‘yxatingizni shundayligicha tashlang:&#10;1. pacifier - soother, comforter, calming device&#10;2. implication - consequence, effect&#10;3. underlie - form the basis of, underpin, support" style="margin-bottom: 8px;"></textarea>
-        <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Sheet’ga va o‘yinga saqlash</button>
-        <div class="toast" id="adminToast"></div>
-      </section>
-    </main>
-
-    <div class="footer">@alisherShoniyozov</div>
+    <div class="footer">@Samandar_Normuminov</div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwRSIqUMcdULnSlL6cGvnL9o3oSJrKN8kot_Eo-HADyIhyUhBusUGvZJaAMtfjFQn26/exec";
-    const ADMIN_CODE = "LEXICON_ADMIN";
-
-    const FALLBACK_PASSAGE = {
-      day: "default",
-      title: "Urban Transit & Productivity",
-      text: "Commuters increasingly corroborate transit delays using real-time telemetry. Planners mitigate congestion by reallocating buses to high-demand corridors, fostering punctual routines without exacerbating municipal budgets."
-    };
-
-    const FALLBACK_WORDS = [
-      { word: "corroborate", pos: "verb", meaning_uz: "tasdiqlamoq", synonym_en: "confirm, verify, validate", paraphrase: "Independent reports ____ the initial findings." },
-      { word: "mitigate", pos: "verb", meaning_uz: "yumshatmoq", synonym_en: "alleviate, lessen, ease", paraphrase: "Trees help ____ urban heat." },
-      { word: "exacerbate", pos: "verb", meaning_uz: "yanada kuchaytirmoq", synonym_en: "worsen, aggravate, intensify", paraphrase: "Delaying repairs will ____ the fault." },
-      { word: "foster", pos: "verb", meaning_uz: "rag‘batlantirmoq", synonym_en: "encourage, promote, nurture", paraphrase: "Seminars ____ critical inquiry." },
-      { word: "ambiguous", pos: "adj", meaning_uz: "noaniq", synonym_en: "unclear, vague, equivocal", paraphrase: "The clause remained ____ to both parties." },
-      { word: "pragmatic", pos: "adj", meaning_uz: "amaliy", synonym_en: "practical, realistic, sensible", paraphrase: "They adopted a ____ timetable." },
-      { word: "scrutinize", pos: "verb", meaning_uz: "sinchkovlik bilan tekshirmoq", synonym_en: "examine, inspect, analyze", paraphrase: "Auditors ____ every invoice." },
-      { word: "coherent", pos: "adj", meaning_uz: "izchil", synonym_en: "logical, consistent, unified", paraphrase: "Her essay presented a ____ argument." },
-      { word: "deteriorate", pos: "verb", meaning_uz: "yomonlashmoq", synonym_en: "decline, worsen, degrade", paraphrase: "Road surfaces ____ rapidly in frost." },
-      { word: "allocate", pos: "verb", meaning_uz: "taqsimlamoq", synonym_en: "assign, distribute, allot", paraphrase: "Funds were ____ to lab equipment." },
-      { word: "ubiquitous", pos: "adj", meaning_uz: "keng tarqalgan", synonym_en: "omnipresent, pervasive, everywhere", paraphrase: "Smartphones are now ____." },
-      { word: "viable", pos: "adj", meaning_uz: "hayotiy / amalga oshirsa bo‘ladigan", synonym_en: "feasible, workable, achievable", paraphrase: "Solar rail is a ____ option." }
-    ];
-
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    const $ = id => document.getElementById(id);
 
     const state = {
       student_id: "",
       name: "",
-      group_name: "Friends don't lie",
-      mode: "speed",
+      group_name: "",
       streak: 0,
       daily: 0,
       weekly: 0,
       monthly: 0,
-      submitted_today: false,
-      mastered: [],
-      passage: FALLBACK_PASSAGE,
-      words: FALLBACK_WORDS,
+      passages: [],
+      completedPassages: [],
+      activePassage: null,
+      words: [],
+      masteredMap: {},
       queue: [],
-      currentIndex: 0,
       currentItem: null,
+      mode: "speed",
       locked: false
     };
-
-    const $ = id => document.getElementById(id);
 
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function applyTheme(group) {
-      document.body.dataset.theme = group === "BB" ? "bb" : "editorial";
+    function shuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
     }
 
-    function storageKey(id) {
-      return `lexicon_progress_${id}`;
+    function parseSmartVocab(rawText) {
+      return rawText.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const cleaned = line.replace(/^\d+[\.\)\s]+/, "").trim();
+        const m = cleaned.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+        if (!m) return null;
+        const word = m[1].trim();
+        const syn = m[2].trim();
+        return word && syn ? { word, pos: "focus", meaning_uz: syn, synonym_en: syn, paraphrase: `Match: "${syn}"` } : null;
+      }).filter(Boolean);
+    }
+
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      return (await fetch(`${API_URL}?${qs}`)).json();
+    }
+
+    async function apiPost(payload) {
+      return (await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })).json();
     }
 
     function saveLocal() {
       if (!state.student_id) return;
-      localStorage.setItem(storageKey(state.student_id), JSON.stringify({
-        student_id: state.student_id,
-        name: state.name,
-        group_name: state.group_name,
-        streak: state.streak,
+      localStorage.setItem(`iu_state_${state.student_id}`, JSON.stringify({
+        completedPassages: state.completedPassages,
+        masteredMap: state.masteredMap,
         daily: state.daily,
-        weekly: state.weekly,
-        monthly: state.monthly,
-        submitted_today: state.submitted_today,
-        mastered: state.mastered,
-        day: todayKey()
+        streak: state.streak
       }));
     }
 
     function loadLocal(id) {
-      try {
-        const raw = localStorage.getItem(storageKey(id));
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch { return null; }
+      try { return JSON.parse(localStorage.getItem(`iu_state_${id}`) || "{}"); } catch { return {}; }
     }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function renderPassages() {
+      const list = $("passageList");
+      list.innerHTML = "";
+      if (!state.passages.length) {
+        list.innerHTML = `<div style="color:var(--muted); font-size:13px;">Hozircha passage qo‘shilmagan. Admin’dan qo‘shing.</div>`;
+        return;
       }
-      return copy;
-    }
 
-    // AQLLI PARSER: "1. word - syn1, syn2" yoki "word | pos | meaning_uz | syn | paraphrase"
-    function parseSmartVocab(rawText) {
-      const lines = rawText.split("\n").map(l => l.trim()).filter(Boolean);
-      const parsed = [];
+      const isAdmin = state.student_id === "TEACHMAIN" || state.student_id === "ASSIST";
 
-      for (const line of lines) {
-        // Agar eski "|" formatda bo'lsa
-        if (line.includes("|")) {
-          const [word, pos, meaning_uz, synonym_en, paraphrase] = line.split("|").map(s => (s || "").trim());
-          if (word) {
-            parsed.push({
-              word,
-              pos: pos || "vocab",
-              meaning_uz: meaning_uz || synonym_en || word,
-              synonym_en: synonym_en || "",
-              paraphrase: paraphrase || `Choose the focus word matching: ${synonym_en || meaning_uz}`
-            });
-          }
-          continue;
-        }
+      state.passages.forEach((p, idx) => {
+        const isDone = state.completedPassages.includes(p.id);
+        const prevDone = idx === 0 || state.completedPassages.includes(state.passages[idx - 1].id);
+        const unlocked = isAdmin || prevDone || isDone;
 
-        // Yangi "1. word - syn1, syn2" yoki "word – syn1, syn2" formati
-        const cleaned = line.replace(/^\d+[\.\)\s]+/, "").trim();
-        const sepMatch = cleaned.match(/^(.+?)\s*[-–—]\s*(.+)$/);
-        if (!sepMatch) continue;
+        const masteredCount = (state.masteredMap[p.id] || []).length;
+        const pct = p.words.length ? Math.round((masteredCount / p.words.length) * 100) : 0;
 
-        const focusWord = sepMatch[1].trim();
-        const rightPart = sepMatch[2].trim();
-        const synTokens = rightPart.split(",").map(s => s.trim()).filter(Boolean);
-
-        // O'zbekcha so'z bo'lsa (masalan "savodxonlik", "taslim bolmoq") meaning_uz ga olamiz
-        const uzHint = synTokens.find(t => /o‘|g‘|sh|ch|bolmoq|lik$/i.test(t)) || "";
-        const enSyns = synTokens.join(", ");
-
-        if (focusWord && enSyns) {
-          parsed.push({
-            word: focusWord,
-            pos: "focus",
-            meaning_uz: uzHint || enSyns,
-            synonym_en: enSyns,
-            paraphrase: `Match the word for: "${enSyns}"`
-          });
-        }
-      }
-      return parsed;
-    }
-
-    function getEnglishSynonyms(item) {
-      const raw = item.synonyms || item.synonym_en || "";
-      const list = Array.isArray(raw) ? raw : String(raw).split(/[,;/|]+/);
-      return [...new Set(
-        list
-          .map(s => s.replace(/\([^)]*\)/g, "").trim())
-          .filter(s => s && /^[A-Za-z\s'-]+$/.test(s))
-      )];
-    }
-
-    function buildDistractorPool(vocabList, excludeWord) {
-      const target = String(excludeWord || "").toLowerCase().trim();
-      const pool = new Set();
-      vocabList.forEach(item => {
-        const w = String(item.word || "").trim();
-        if (w && w.toLowerCase() !== target) pool.add(w);
-        getEnglishSynonyms(item).forEach(syn => {
-          if (syn.toLowerCase() !== target) pool.add(syn);
-        });
+        const div = document.createElement("div");
+        div.className = `passage-item ${isDone ? "done" : ""} ${!unlocked ? "locked" : ""}`;
+        div.innerHTML = `
+          <div>
+            <div class="p-title">${isDone ? "✅ " : !unlocked ? "🔒 " : "📖 "}${p.title}</div>
+            <div class="p-meta">${masteredCount} / ${p.words.length} so‘z · ${pct}%</div>
+          </div>
+          <button type="button" ${!unlocked ? "disabled" : ""} class="${unlocked ? "btn-primary" : ""}">
+            ${isDone ? "Qayta" : unlocked ? "Kirish" : "Qulflangan"}
+          </button>
+        `;
+        if (unlocked) div.querySelector("button").onclick = () => openPassage(p);
+        list.appendChild(div);
       });
-      return [...pool];
     }
 
-    function buildFairOptions(correctText, pool, count = 4) {
-      const clean = String(correctText).trim();
-      const distractors = shuffle(
-        pool.filter(x => x.toLowerCase() !== clean.toLowerCase())
-      ).slice(0, count - 1);
-      return shuffle([clean, ...distractors]);
-    }
-
-    async function apiGet(params) {
-      if (!API_URL) return null;
-      const qs = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_URL}?${qs}`);
-      return res.json();
-    }
-
-    async function apiPost(payload) {
-      if (!API_URL) return null;
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
+    function openPassage(p) {
+      state.activePassage = p;
+      state.words = p.words;
+      if (!state.masteredMap[p.id]) state.masteredMap[p.id] = [];
+      $("activePassageBadge").textContent = p.title;
+      $("passagesView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      rebuildQueue();
+      renderQuestion();
     }
 
     function rebuildQueue() {
-      const pool = state.words.filter(w => !state.mastered.includes(w.word.toLowerCase()));
-      const source = pool.length ? pool : [...state.words];
-      state.queue = shuffle(source);
-      state.currentIndex = 0;
+      const done = state.masteredMap[state.activePassage.id] || [];
+      const rem = state.words.filter(w => !done.includes(w.word.toLowerCase()));
+      state.queue = shuffle(rem.length ? rem : [...state.words]);
     }
 
-    function renderHeader() {
-      $("pillId").textContent = state.student_id;
-      $("pillGroup").textContent = state.group_name;
-      $("pillStreak").textContent = `Streak: ${state.streak}`;
-
+    function updateProgress() {
+      const doneArr = state.masteredMap[state.activePassage.id] || [];
       const total = state.words.length;
-      const done = Math.min(state.mastered.length, total);
+      const done = Math.min(doneArr.length, total);
       const left = Math.max(total - done, 0);
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const pct = total ? Math.round((done / total) * 100) : 0;
 
-      $("pillQueue").textContent = `O‘zlashtirildi: ${done}/${total}`;
       $("progressPercent").textContent = `${pct}%`;
       $("progressDetail").textContent = `${done} / ${total} ta so‘z · ${left} ta qoldi`;
       $("progressFill").style.width = `${pct}%`;
 
-      $("passageTitle").textContent = state.passage.title || "Daily Passage";
-      $("passageText").textContent = state.passage.text || "";
-      const wordCount = (state.passage.text || "").trim().split(/\s+/).filter(Boolean).length;
-      $("passageCount").textContent = `${wordCount} words`;
-      $("stMyDaily").textContent = state.daily;
+      if (total > 0 && done >= total && !state.completedPassages.includes(state.activePassage.id)) {
+        state.completedPassages.push(state.activePassage.id);
+        saveLocal();
+        $("gameToast").textContent = "🎉 Passage 100% tugatildi! Keyingi passage ochildi.";
+        $("gameToast").className = "toast ok";
+      }
     }
 
     function renderQuestion() {
       if (!state.queue.length) rebuildQueue();
-      const item = state.queue[state.currentIndex % state.queue.length];
+      const item = state.queue[0];
       state.currentItem = item;
       state.locked = false;
+      $("gameToast").textContent = "";
 
-      $("wordPos").textContent = item.pos || "focus";
-      const synList = getEnglishSynonyms(item);
-      const synHint = $("synonymsHint");
+      const syns = String(item.synonym_en || "").split(",").map(s => s.trim()).filter(Boolean);
+      let options = [];
 
-      $("toast").textContent = "";
-      $("toast").className = "toast";
-
-      let optionsData = [];
-
-      if (state.mode === "speed") {
-        $("modeLabel").textContent = "Speed Match";
+      if (state.mode === "speed" || state.mode === "synonyms") {
+        $("modeLabel").textContent = state.mode === "speed" ? "Speed Match" : "Synonyms";
         $("targetWord").textContent = item.word;
-        $("promptHint").textContent = "Ushbu focus so‘zga eng mos sinonim / ma’noni tanlang:";
-        synHint.classList.add("hidden");
-
-        const targetLabel = item.meaning_uz || item.synonym_en;
+        $("promptHint").textContent = "To‘g‘ri sinonim / ma’noni tanlang:";
         const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
-        optionsData = shuffle([item, ...others]).map(w => ({
-          label: w.meaning_uz || w.synonym_en,
-          isCorrect: w.word === item.word
-        }));
-
+        options = shuffle([item, ...others]).map(w => ({ label: w.synonym_en || w.meaning_uz, ok: w.word === item.word }));
       } else if (state.mode === "paraphrase") {
         $("modeLabel").textContent = "Paraphrase";
-        $("targetWord").textContent = item.paraphrase || `Match: ${item.synonym_en || item.meaning_uz}`;
-        $("promptHint").textContent = "Yuqoridagi izohga mos FOCUS so‘zni toping:";
-        synHint.classList.add("hidden");
-
+        $("targetWord").textContent = item.synonym_en || item.meaning_uz;
+        $("promptHint").textContent = "Yuqoridagi izohga mos FOCUS so‘zni tanlang:";
         const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
-        optionsData = shuffle([item, ...others]).map(w => ({
-          label: w.word,
-          isCorrect: w.word === item.word
-        }));
-
-      } else if (state.mode === "synonyms") {
-        $("modeLabel").textContent = "Synonyms";
-        $("targetWord").textContent = item.word;
-        $("promptHint").textContent = "Inglizcha sinonimini tanlang:";
-        synHint.classList.add("hidden");
-
-        const correctSyn = synList.length ? shuffle(synList)[0] : item.meaning_uz;
-        const pool = buildDistractorPool(state.words, item.word).filter(
-          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
-        );
-        const choices = buildFairOptions(correctSyn, pool, 4);
-        optionsData = choices.map(label => ({
-          label,
-          isCorrect: label.toLowerCase() === String(correctSyn).toLowerCase()
-        }));
-
+        options = shuffle([item, ...others]).map(w => ({ label: w.word, ok: w.word === item.word }));
       } else {
         $("modeLabel").textContent = "Odd One Out";
         $("targetWord").textContent = item.word;
         $("promptHint").textContent = "Qaysi so‘z sinonim EMAS?";
-        synHint.classList.add("hidden");
-
-        const validSyns = synList.length >= 3
-          ? shuffle(synList).slice(0, 3)
-          : [item.word, ...synList].slice(0, 3);
-
-        const foreignPool = buildDistractorPool(state.words, item.word).filter(
-          w => !synList.map(s => s.toLowerCase()).includes(w.toLowerCase())
-        );
-        const oddWord = foreignPool.length ? shuffle(foreignPool)[0] : "unrelated";
-
-        optionsData = shuffle([
-          ...validSyns.map(label => ({ label, isCorrect: false })),
-          { label: oddWord, isCorrect: true }
-        ]);
+        const valid = syns.slice(0, 3);
+        const odd = shuffle(state.words.filter(w => w.word !== item.word))[0]?.word || "other";
+        options = shuffle([...valid.map(l => ({ label: l, ok: false })), { label: odd, ok: true }]);
       }
 
       const box = $("optionsBox");
       box.innerHTML = "";
-      optionsData.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "opt";
-        btn.type = "button";
-        btn.textContent = opt.label;
-        btn.onclick = () => handleAnswer(btn, opt.isCorrect);
-        box.appendChild(btn);
-      });
-
-      renderHeader();
-    }
-
-    function handleAnswer(btn, isCorrect) {
-      if (state.locked) return;
-      if (isCorrect) {
-        state.locked = true;
-        btn.classList.add("ok");
-        state.daily += 1;
-        state.weekly += 1;
-        state.monthly += 1;
-        if (!state.mastered.includes(state.currentItem.word.toLowerCase())) {
-          state.mastered.push(state.currentItem.word.toLowerCase());
-        }
-        state.queue.splice(state.currentIndex, 1);
-        $("toast").textContent = "To‘g‘ri";
-        $("toast").className = "toast ok";
-        saveLocal();
-        renderHeader();
-        setTimeout(() => {
-          if (!state.queue.length) rebuildQueue();
-          renderQuestion();
-        }, 420);
-      } else {
-        btn.classList.add("err");
-        const card = $("gameCard");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-        $("toast").textContent = "Qayta urining";
-        $("toast").className = "toast err";
-        setTimeout(() => btn.classList.remove("err"), 450);
-      }
-    }
-
-    async function loadRemoteData() {
-      try {
-        const st = await apiGet({ action: "student_state", student_id: state.student_id });
-        if (st && st.ok && st.found && st.student) {
-          const s = st.student;
-          state.streak = Math.max(state.streak, Number(s.streak || 0));
-          state.daily = Math.max(state.daily, Number(s.daily || 0));
-          state.weekly = Math.max(state.weekly, Number(s.weekly || 0));
-          state.monthly = Math.max(state.monthly, Number(s.monthly || 0));
-          state.submitted_today = Boolean(s.submitted_today);
-          if (s.state && Array.isArray(s.state.mastered)) {
-            state.mastered = Array.from(new Set([...state.mastered, ...s.state.mastered]));
+      options.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.type = "button";
+        b.textContent = o.label;
+        b.onclick = () => {
+          if (state.locked) return;
+          if (o.ok) {
+            state.locked = true;
+            b.classList.add("ok");
+            state.daily++;
+            const arr = state.masteredMap[state.activePassage.id];
+            if (!arr.includes(item.word.toLowerCase())) arr.push(item.word.toLowerCase());
+            state.queue.shift();
+            saveLocal();
+            updateProgress();
+            setTimeout(() => renderQuestion(), 380);
+          } else {
+            b.classList.add("err");
+            setTimeout(() => b.classList.remove("err"), 400);
           }
-        }
-        const vp = await apiGet({ action: "vocab_pack", day: todayKey(), group: state.group_name });
-        if (vp && vp.ok && Array.isArray(vp.words) && vp.words.length >= 4) {
-          state.words = vp.words;
-          if (vp.passage && vp.passage.text) state.passage = vp.passage;
-        }
-      } catch {
-        // Fallback ishlayveradi
-      }
+        };
+        box.appendChild(b);
+      });
+      updateProgress();
     }
 
-    async function syncProgress(submittedToday) {
-      state.submitted_today = submittedToday || state.submitted_today;
-      if (submittedToday && state.streak === 0) state.streak = 1;
-      saveLocal();
-      renderHeader();
-      if (!API_URL) return;
-      try {
-        await apiPost({
-          action: "save_progress",
-          student_id: state.student_id,
-          tg_id: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "",
-          name: state.name || state.student_id,
-          group_name: state.group_name,
-          streak: state.streak,
-          daily: state.daily,
-          weekly: state.weekly,
-          monthly: state.monthly,
-          submitted_today: state.submitted_today,
-          state: { mastered: state.mastered }
-        });
-      } catch {
-        // Offline rejimda ham lokal holat saqlanadi
-      }
-    }
-
-    $("loginBtn").onclick = () => {
+    $("loginBtn").onclick = async () => {
       const id = $("studentIdInput").value.trim();
-      if (!id) {
-        $("studentIdInput").focus();
-        return;
+      const pw = $("studentPasswordInput").value.trim();
+      if (!id || !pw) { $("loginToast").textContent = "ID va parolni kiriting!"; return; }
+
+      $("loginBtn").disabled = true;
+      $("loginBtn").textContent = "Tekshirilmoqda...";
+      try {
+        const res = await apiGet({ action: "verify_student", student_id: id, password: pw });
+        if (!res || !res.allowed) {
+          $("loginToast").textContent = "ID yoki parol noto‘g‘ri!";
+          return;
+        }
+        state.student_id = res.student_id;
+        state.name = res.name;
+        state.group_name = res.group_name;
+
+        const loc = loadLocal(state.student_id);
+        state.completedPassages = loc.completedPassages || [];
+        state.masteredMap = loc.masteredMap || {};
+        state.daily = loc.daily || 0;
+        state.streak = loc.streak || 0;
+
+        $("pillUser").textContent = state.name;
+        $("pillGroup").textContent = state.group_name;
+        $("pillStreak").textContent = `Streak: ${state.streak}`;
+
+        if (state.student_id === "TEACHMAIN" || state.student_id === "ASSIST") {
+          $("adminToggleBtn").classList.remove("hidden");
+        }
+
+        const pRes = await apiGet({ action: "get_passages" });
+        state.passages = (pRes && pRes.passages) || [];
+
+        $("loginCard").classList.add("hidden");
+        $("passagesView").classList.remove("hidden");
+        renderPassages();
+      } catch {
+        $("loginToast").textContent = "Server bilan ulanishda xato!";
+      } finally {
+        $("loginBtn").disabled = false;
+        $("loginBtn").textContent = "Davom etish";
       }
-
-      state.student_id = id;
-      state.name = $("studentNameInput").value.trim() || id;
-      state.group_name = $("groupSelect").value;
-      applyTheme(state.group_name);
-
-      const local = loadLocal(id);
-      if (local) {
-        state.streak = Number(local.streak || 0);
-        state.daily = local.day === todayKey() ? Number(local.daily || 0) : 0;
-        state.weekly = Number(local.weekly || 0);
-        state.monthly = Number(local.monthly || 0);
-        state.mastered = Array.isArray(local.mastered) ? local.mastered : [];
-      }
-
-      rebuildQueue();
-      $("loginCard").classList.add("hidden");
-      $("mainApp").classList.remove("hidden");
-      renderQuestion();
-
-      loadRemoteData()
-        .then(() => {
-          rebuildQueue();
-          renderQuestion();
-          return syncProgress(false);
-        })
-        .catch(() => {});
     };
 
-    $("switchUserBtn").onclick = () => {
-      $("mainApp").classList.add("hidden");
-      $("loginCard").classList.remove("hidden");
+    $("logoutBtn").onclick = () => location.reload();
+    $("backToPassagesBtn").onclick = () => {
+      $("gameView").classList.add("hidden");
+      $("passagesView").classList.remove("hidden");
+      renderPassages();
     };
 
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.mode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.mode = b.dataset.mode;
         renderQuestion();
       };
     });
 
     $("submitBtn").onclick = async () => {
-      await syncProgress(true);
-      $("toast").textContent = "Natija Google Sheets’ga yuborildi";
-      $("toast").className = "toast ok";
+      if (state.streak === 0) state.streak = 1;
+      saveLocal();
+      await apiPost({
+        action: "save_progress",
+        student_id: state.student_id,
+        name: state.name,
+        group_name: state.group_name,
+        streak: state.streak,
+        daily: state.daily,
+        submitted_today: true,
+        state: { completedPassages: state.completedPassages }
+      });
+      $("gameToast").textContent = "Natija yuborildi!";
+      $("gameToast").className = "toast ok";
     };
 
-    $("statsBtn").onclick = async () => {
-      $("statsCard").classList.toggle("hidden");
-      if ($("statsCard").classList.contains("hidden")) return;
-      try {
-        const res = await apiGet({ action: "group_status", group: state.group_name });
-        if (!res || !res.ok) throw new Error();
-        $("statsMeta").textContent = `${res.group} — yangilandi`;
-        $("stTotal").textContent = res.total;
-        $("stSubmitted").textContent = res.submitted;
-        $("stPending").textContent = res.pending;
-      } catch {
-        $("statsMeta").textContent = "Ma’lumot olib bo‘lmadi (API_URL yoki Sheet’ni tekshiring)";
-      }
+    $("adminToggleBtn").onclick = () => $("adminCard").classList.toggle("hidden");
+    $("vocabLinesInput").oninput = () => {
+      $("parsedCountBadge").textContent = `${parseSmartVocab($("vocabLinesInput").value).length} ta so‘z aniqlandi`;
     };
-
-    $("adminToggleBtn").onclick = () => {
-      $("adminCard").classList.toggle("hidden");
-      $("vocabDayInput").value = todayKey();
-    };
-
-    $("vocabLinesInput").addEventListener("input", () => {
-      const list = parseSmartVocab($("vocabLinesInput").value);
-      $("parsedCountBadge").textContent = `${list.length} ta so‘z aniqlandi`;
-    });
 
     $("saveVocabBtn").onclick = async () => {
-      if ($("adminCodeInput").value.trim() !== ADMIN_CODE) {
-        $("adminToast").textContent = "ADMIN_CODE noto‘g‘ri";
-        $("adminToast").className = "toast err";
-        return;
-      }
-
+      const title = $("passageTitleInput").value.trim() || `Passage ${state.passages.length + 1}`;
       const words = parseSmartVocab($("vocabLinesInput").value);
-      if (words.length < 4) {
-        $("adminToast").textContent = "Kamida 4 ta so‘z kiriting";
-        $("adminToast").className = "toast err";
-        return;
-      }
-
-      const day = $("vocabDayInput").value.trim() || todayKey();
-      const title = $("passageTitleInput").value.trim() || "Daily Vocabulary Set";
-      const text = $("passageTextInput").value.trim() || `Today's practice includes ${words.length} focus words and synonyms.`;
-
-      // Darhol o'yinga yuklaymiz
-      state.passage = { day, title, text };
-      state.words = words;
-      state.mastered = [];
-      rebuildQueue();
-      renderQuestion();
-
-      try {
-        const res = await apiPost({
-          action: "add_vocab_pack",
-          day,
-          group_name: state.group_name,
-          title,
-          text,
-          words
-        });
-
-        if (res && res.ok) {
-          $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z (Sheet + o‘yin yangilandi)`;
-          $("adminToast").className = "toast ok";
-        } else {
-          $("adminToast").textContent = `O‘yinga yuklandi (${words.length} ta), lekin Sheet javob bermadi`;
-          $("adminToast").className = "toast err";
-        }
-      } catch {
-        $("adminToast").textContent = `O‘yinga yuklandi (${words.length} ta), server bilan ulanishda xato`;
-        $("adminToast").className = "toast err";
+      if (words.length < 4) { $("adminToast").textContent = "Kamida 4 ta so‘z kiriting"; $("adminToast").className = "toast err"; return; }
+      const res = await apiPost({ action: "add_vocab_pack", day: todayKey(), group_name: "", title, text: $("passageTextInput").value.trim(), words });
+      if (res && res.ok) {
+        $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z!`;
+        $("adminToast").className = "toast ok";
+        const pRes = await apiGet({ action: "get_passages" });
+        state.passages = (pRes && pRes.passages) || [];
+        renderPassages();
       }
     };
   </script>
