@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>IELTS UPGRADED — Vocabulary</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@
       font-family: 'Inter', system-ui, sans-serif;
       color: var(--ink);
       min-height: 100vh;
-      padding: 16px 14px 36px;
+      padding: calc(env(safe-area-inset-top, 16px) + 46px) 14px calc(env(safe-area-inset-bottom, 20px) + 20px);
       transition: background 0.6s ease, color 0.4s ease;
       overflow-x: hidden;
     }
@@ -144,7 +144,6 @@
     }
     body.theme-friends-dont-lie .st-scanlines { opacity: 0.5; }
 
-    /* Hazard / Upside Down Fullscreen Flash Overlay */
     .screen-flash {
       position: fixed;
       inset: 0;
@@ -163,7 +162,6 @@
     }
     @keyframes flashFade { 0% { opacity: 1; } 100% { opacity: 0; } }
 
-    /* Stranger Things Christmas Lights */
     .st-lights {
       display: none;
       justify-content: space-around;
@@ -195,7 +193,6 @@
     .st-lights.party .bulb.b { color: #4cc9f0; }
     .st-lights.party .bulb.g { color: #38d39f; }
 
-    /* Character Reaction Toast */
     .char-reaction {
       min-height: 44px;
       display: flex;
@@ -474,7 +471,19 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwRSIqUMcdULnSlL6cGvnL9o3oSJrKN8kot_Eo-HADyIhyUhBusUGvZJaAMtfjFQn26/exec";
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.requestFullscreen) {
+        try { tg.requestFullscreen(); } catch (e) {}
+      }
+      if (tg.setHeaderColor) {
+        try { tg.setHeaderColor("#002b66"); } catch (e) {}
+      }
+      if (tg.setBackgroundColor) {
+        try { tg.setBackgroundColor("#002b66"); } catch (e) {}
+      }
+    }
 
     const $ = id => document.getElementById(id);
 
@@ -486,7 +495,6 @@
       mode: "speed", locked: false
     };
 
-    /* ================= CLEAN INFORMAL CHARACTER REACTIONS ================= */
     const REACTIONS = {
       bb: {
         ok: [
@@ -532,7 +540,6 @@
       box.className = `char-reaction show ${type === "done" ? "ok" : type}`;
     }
 
-    /* ================= SOUND & HAPTICS ================= */
     let audioCtx = null;
     function playTone(isOk) {
       if (!state.soundOn) return;
@@ -563,7 +570,6 @@
       $("soundToggleBtn").textContent = state.soundOn ? "🔊" : "🔇";
     };
 
-    /* ================= 60FPS CANVAS & THEMES ================= */
     const canvas = $("bgCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -578,16 +584,26 @@
       const g = String(groupName || "").trim().toLowerCase();
       document.body.classList.remove("theme-default", "theme-breaking-bad", "theme-friends-dont-lie");
       particles = []; bursts = [];
-      if (!g) { currentTheme = "default"; document.body.classList.add("theme-default"); return; }
+      if (!g) {
+        currentTheme = "default";
+        document.body.classList.add("theme-default");
+        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#002b66"); } catch (e) {}
+        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#002b66"); } catch (e) {}
+        return;
+      }
       if (g.includes("breaking") || g === "bb") {
         currentTheme = "bb";
         document.body.classList.add("theme-breaking-bad");
+        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0d2b1a"); } catch (e) {}
+        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#0d2b1a"); } catch (e) {}
         for (let i = 0; i < 40; i++) {
           particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 6 + 2, s: Math.random() * 0.95 + 0.35, d: Math.random() * 0.4 - 0.2, gold: Math.random() > 0.72 });
         }
       } else {
         currentTheme = "stranger";
         document.body.classList.add("theme-friends-dont-lie");
+        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0b050a"); } catch (e) {}
+        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#0b050a"); } catch (e) {}
         for (let i = 0; i < 50; i++) {
           const depth = Math.random();
           particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 0.9 + depth * 2.4, s: 0.22 + depth * 0.65, d: (Math.random() - 0.5) * 0.9, alpha: 0.16 + depth * 0.42 });
@@ -639,7 +655,6 @@
     }
     animateBg();
 
-    /* ================= APP LOGIC ================= */
     function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function shuffle(arr) { const c = [...arr]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
     function parseSmartVocab(rawText) {
