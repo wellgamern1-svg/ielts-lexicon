@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>IELTS UPGRADED — Vocabulary</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #002b66;
@@ -23,37 +23,37 @@
       --radius: 16px;
     }
 
-    /* 1. DEFAULT STATE (BEFORE LOGIN) */
+    /* ================= 1. DEFAULT STATE (BEFORE LOGIN) ================= */
     body.theme-default {
       background: linear-gradient(180deg, #002b66 0%, #001f4d 100%);
     }
 
-    /* 2. BREAKING BAD THEME */
+    /* ================= 2. BREAKING BAD — HEISENBERG LAB ================= */
     body.theme-breaking-bad {
-      --bg: #0b1610;
+      --bg: #0d2b1a;
       --bg-dark: #050a07;
-      --surface: rgba(14, 34, 22, 0.88);
-      --surface-2: rgba(24, 58, 36, 0.9);
-      --muted: #9ec4a8;
-      --line: rgba(57, 255, 20, 0.28);
+      --surface: rgba(11, 28, 18, 0.88);
+      --surface-2: rgba(18, 46, 29, 0.9);
+      --muted: #a3c9ad;
+      --line: rgba(57, 255, 20, 0.34);
       --accent: #39ff14;
-      --accent-ink: #051409;
-      --glow: 0 0 18px rgba(41, 163, 41, 0.35);
-      background: radial-gradient(circle at 50% 0%, #1f6032 0%, #0b1610 52%, #050a07 100%);
+      --accent-ink: #041208;
+      --glow: 0 0 18px rgba(57, 255, 20, 0.28);
+      background: radial-gradient(circle at 50% 0%, #1d5732 0%, #0d2b1a 48%, #050a07 100%);
     }
 
-    /* 3. FRIENDS DON'T LIE THEME (STRANGER THINGS) */
+    /* ================= 3. FRIENDS DON'T LIE — STRANGER THINGS ================= */
     body.theme-friends-dont-lie {
-      --bg: #0b0c10;
-      --bg-dark: #1a0b0e;
-      --surface: rgba(24, 10, 16, 0.88);
-      --surface-2: rgba(42, 14, 22, 0.9);
-      --muted: #c9a7b0;
-      --line: rgba(229, 9, 20, 0.34);
-      --accent: #e50914;
+      --bg: #0b050a;
+      --bg-dark: #180610;
+      --surface: rgba(20, 7, 14, 0.88);
+      --surface-2: rgba(38, 11, 22, 0.9);
+      --muted: #c9a7b2;
+      --line: rgba(255, 30, 39, 0.38);
+      --accent: #ff1e27;
       --accent-ink: #ffffff;
-      --glow: 0 0 18px rgba(229, 9, 20, 0.38);
-      background: radial-gradient(circle at 20% 0%, #3d0914 0%, #12080d 50%, #0b0c10 100%);
+      --glow: 0 0 20px rgba(229, 9, 20, 0.34);
+      background: radial-gradient(circle at 50% -10%, #400718 0%, #180610 46%, #0b050a 100%);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +68,7 @@
       overflow-x: hidden;
     }
 
-    /* Background Effects Layer (Zero Interference) */
+    /* ================= BACKGROUND LAYERS (POINTER-EVENTS: NONE) ================= */
     #bgCanvas {
       position: fixed;
       inset: 0;
@@ -79,50 +79,140 @@
       opacity: 0;
       transition: opacity 0.6s ease;
     }
-
     body.theme-breaking-bad #bgCanvas,
     body.theme-friends-dont-lie #bgCanvas {
       opacity: 1;
     }
 
+    /* BB Benzene / Molecule Pattern */
+    .bb-molecules {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='140' height='120' viewBox='0 0 140 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2339ff14' stroke-width='1.2' stroke-opacity='0.14'%3E%3Cpolygon points='35,10 60,24 60,52 35,66 10,52 10,24'/%3E%3Cpolygon points='95,48 120,62 120,90 95,104 70,90 70,62'/%3E%3Cline x1='60' y1='52' x2='70' y2='62'/%3E%3Ccircle cx='35' cy='38' r='11' stroke-opacity='0.09'/%3E%3Ccircle cx='95' cy='76' r='11' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 138px;
+      transition: opacity 0.7s ease;
+    }
+    body.theme-breaking-bad .bb-molecules { opacity: 1; }
+
+    /* BB Multi-layer Chemical Fog */
     .bb-fog {
       position: fixed;
-      left: -20%;
-      right: -20%;
-      bottom: -40px;
-      height: 220px;
-      background: radial-gradient(ellipse at center, rgba(41, 163, 41, 0.32) 0%, rgba(31, 96, 50, 0.14) 45%, transparent 75%);
-      filter: blur(28px);
+      left: -25%;
+      right: -25%;
+      bottom: -50px;
+      height: 240px;
+      background: radial-gradient(ellipse at 50% 80%, rgba(57, 255, 20, 0.24) 0%, rgba(29, 87, 50, 0.16) 45%, transparent 74%);
+      filter: blur(30px);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
       transition: opacity 0.7s ease;
     }
-
+    .bb-fog-2 {
+      bottom: -30px;
+      height: 190px;
+      background: radial-gradient(ellipse at 30% 85%, rgba(244, 196, 48, 0.16) 0%, rgba(41, 163, 41, 0.14) 50%, transparent 75%);
+    }
     body.theme-breaking-bad .bb-fog {
       opacity: 1;
-      animation: fogRise 8s ease-in-out infinite alternate;
+      animation: fogDrift 9s ease-in-out infinite alternate;
+    }
+    body.theme-breaking-bad .bb-fog-2 {
+      opacity: 0.9;
+      animation: fogDrift2 12s ease-in-out infinite alternate;
     }
 
-    @keyframes fogRise {
-      0% { transform: translateY(10px) scaleX(1); opacity: 0.7; }
-      100% { transform: translateY(-28px) scaleX(1.08); opacity: 1; }
+    @keyframes fogDrift {
+      0% { transform: translate(-4%, 12px) scaleX(1); }
+      100% { transform: translate(4%, -26px) scaleX(1.08); }
+    }
+    @keyframes fogDrift2 {
+      0% { transform: translate(5%, 8px) scaleX(1.05); }
+      100% { transform: translate(-5%, -20px) scaleX(0.98); }
     }
 
-    @keyframes stFlicker {
-      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-        text-shadow: 0 0 8px rgba(229, 9, 20, 0.75), 0 0 20px rgba(229, 9, 20, 0.35);
-      }
-      20%, 24%, 55% {
-        text-shadow: none;
-        opacity: 0.88;
-      }
+    /* Stranger Things Rift Glow + Lightning Pulse + CRT Scanlines */
+    .st-rift {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(255, 30, 39, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 12%, rgba(76, 201, 240, 0.10) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(43, 11, 41, 0.65) 0%, transparent 58%);
+      transition: opacity 0.7s ease;
+    }
+    body.theme-friends-dont-lie .st-rift {
+      opacity: 1;
+      animation: riftPulse 7s ease-in-out infinite;
     }
 
-    body.theme-friends-dont-lie .brand {
-      animation: stFlicker 5.5s infinite;
+    @keyframes riftPulse {
+      0%, 100% { opacity: 0.85; filter: brightness(1); }
+      46% { opacity: 0.95; filter: brightness(1.08); }
+      48% { opacity: 1; filter: brightness(1.38); }
+      50% { opacity: 0.88; filter: brightness(1); }
+      82% { opacity: 0.92; filter: brightness(1.05); }
+      84% { opacity: 1; filter: brightness(1.26); }
+      86% { opacity: 0.86; filter: brightness(1); }
     }
 
+    .st-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.18) 3px,
+        rgba(0, 0, 0, 0.18) 4px
+      );
+      transition: opacity 0.5s ease;
+    }
+    body.theme-friends-dont-lie .st-scanlines { opacity: 0.55; }
+
+    /* Interactive Feedback Animations */
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-err {
+      animation: shakeErr 0.36s ease;
+    }
+    body.theme-breaking-bad .shake-err {
+      box-shadow: 0 0 22px rgba(244, 196, 48, 0.55), 0 0 12px rgba(255, 80, 50, 0.45) !important;
+      border-color: #f4c430 !important;
+    }
+    body.theme-friends-dont-lie .shake-err {
+      box-shadow: 0 0 26px rgba(255, 30, 39, 0.8) !important;
+      border-color: #ff1e27 !important;
+    }
+
+    @keyframes flashOkBB {
+      0% { box-shadow: 0 0 0 rgba(57, 255, 20, 0); }
+      45% { box-shadow: 0 0 32px rgba(57, 255, 20, 0.65); border-color: #39ff14; }
+      100% { box-shadow: var(--glow); }
+    }
+    @keyframes flashOkST {
+      0% { box-shadow: 0 0 0 rgba(76, 201, 240, 0); }
+      45% { box-shadow: 0 0 30px rgba(76, 201, 240, 0.6), 0 0 14px rgba(56, 211, 159, 0.5); border-color: #4cc9f0; }
+      100% { box-shadow: var(--glow); }
+    }
+    body.theme-breaking-bad .flash-ok { animation: flashOkBB 0.45s ease; }
+    body.theme-friends-dont-lie .flash-ok { animation: flashOkST 0.45s ease; }
+
+    /* ================= APP CONTENT ================= */
     .app { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
 
     .logo-header {
@@ -135,47 +225,86 @@
     .logo-svg { width: 62px; height: 62px; margin: 0 auto 8px; display: block; }
 
     .brand {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
       letter-spacing: 0.06em;
       margin: 0;
-      transition: text-shadow 0.4s ease;
+      transition: text-shadow 0.4s ease, color 0.4s ease;
     }
 
-    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+    /* Stranger Things Retro Title & Flicker */
+    body.theme-friends-dont-lie .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.09em;
+      color: #0b050a;
+      -webkit-text-stroke: 1.5px #ff1e27;
+      text-shadow: 0 0 10px rgba(255, 30, 39, 0.9), 0 0 26px rgba(229, 9, 20, 0.55);
+      animation: stFlicker 5.2s infinite;
+    }
 
-    /* Periodic Table Badges for BB */
+    @keyframes stFlicker {
+      0%, 18%, 20%, 22%, 24%, 53%, 55%, 100% {
+        text-shadow: 0 0 10px rgba(255, 30, 39, 0.9), 0 0 26px rgba(229, 9, 20, 0.55);
+        opacity: 1;
+      }
+      19%, 23%, 54% {
+        text-shadow: 0 0 2px rgba(255, 30, 39, 0.3);
+        opacity: 0.72;
+      }
+    }
+
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+    /* BB Periodic Table Badges */
     .bb-badges {
       display: none;
       justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 10px;
     }
     body.theme-breaking-bad .bb-badges { display: flex; }
 
     .el-box {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border: 1.5px solid #39ff14;
-      background: rgba(31, 96, 50, 0.75);
+      background: linear-gradient(145deg, #1f6032 0%, #091d11 100%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      line-height: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
       color: #fff;
-      box-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.35), inset 0 0 6px rgba(57, 255, 20, 0.15);
       position: relative;
+      border-radius: 3px;
     }
     .el-box span {
       position: absolute;
       top: 2px;
       left: 3px;
-      font-size: 7px;
+      font-size: 7.5px;
       color: #f4c430;
       font-weight: 700;
+    }
+
+    /* Hawkins Lab Indicator Dot for Stranger Things */
+    .st-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff1e27;
+      box-shadow: 0 0 8px #ff1e27;
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: dotBlink 1.6s infinite;
+    }
+    body.theme-friends-dont-lie .st-dot { display: inline-block; }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
     }
 
     .topbar-mini {
@@ -195,6 +324,8 @@
       font-size: 12px;
       font-weight: 600;
       box-shadow: var(--glow);
+      display: inline-flex;
+      align-items: center;
     }
 
     .card {
@@ -203,14 +334,23 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), var(--glow);
-      backdrop-filter: blur(6px);
-      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), var(--glow);
+      backdrop-filter: blur(7px);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    body.theme-breaking-bad .card {
+      background-image: linear-gradient(90deg, rgba(57, 255, 20, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    body.theme-friends-dont-lie .card {
+      box-shadow: inset 0 0 28px rgba(120, 8, 24, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45), var(--glow);
     }
 
     input, textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -218,8 +358,7 @@
       font-size: 14px;
       font-family: inherit;
     }
-
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.55); }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.52); }
     textarea { min-height: 120px; resize: vertical; }
 
     button {
@@ -231,12 +370,13 @@
       font-weight: 600;
       background: var(--surface-2);
       color: var(--ink);
-      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     button:active { transform: scale(0.97); }
-    body.theme-breaking-bad button:active { box-shadow: 0 0 16px rgba(57, 255, 20, 0.7); }
-    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    body.theme-breaking-bad button:active { box-shadow: 0 0 18px rgba(57, 255, 20, 0.75); }
+    body.theme-friends-dont-lie button:active { box-shadow: 0 0 18px rgba(255, 30, 39, 0.75); }
+    button:disabled { opacity: 0.46; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
@@ -258,15 +398,14 @@
       align-items: center;
       gap: 10px;
     }
-
-    .passage-item.locked { opacity: 0.5; }
+    .passage-item.locked { opacity: 0.48; }
     .passage-item.done { border-color: var(--ok); }
 
     .p-title { font-weight: 700; font-size: 15px; }
     .p-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .progress-wrap {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.32);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 11px 12px;
@@ -283,6 +422,7 @@
 
     .progress-title { font-size: 14px; font-weight: 700; }
     .progress-pct { font-size: 13px; font-weight: 700; color: var(--ok); }
+    body.theme-breaking-bad .progress-pct { color: #f4c430; }
     .progress-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
 
     .progress-track {
@@ -298,6 +438,12 @@
       background: linear-gradient(90deg, #4ea8ff, var(--ok));
       border-radius: 999px;
       transition: width 0.35s ease;
+    }
+    body.theme-breaking-bad .progress-fill {
+      background: linear-gradient(90deg, #29a329, #39ff14, #f4c430);
+    }
+    body.theme-friends-dont-lie .progress-fill {
+      background: linear-gradient(90deg, #8b0000, #ff1e27, #4cc9f0);
     }
 
     .modes {
@@ -320,6 +466,8 @@
     .options { display: grid; gap: 9px; }
     .opt { text-align: left; padding: 13px 14px; font-weight: 500; background: rgba(255,255,255,0.06); }
     .opt.ok { border-color: var(--ok); background: rgba(56, 211, 159, 0.22); color: var(--ok); }
+    body.theme-breaking-bad .opt.ok { border-color: #39ff14; background: rgba(57, 255, 20, 0.18); color: #39ff14; }
+    body.theme-friends-dont-lie .opt.ok { border-color: #4cc9f0; background: rgba(76, 201, 240, 0.18); color: #4cc9f0; }
     .opt.err { border-color: var(--err); background: rgba(255, 107, 107, 0.22); color: var(--err); }
 
     .toast { min-height: 20px; font-size: 13px; font-weight: 600; margin-top: 10px; }
@@ -344,7 +492,12 @@
   </style>
 </head>
 <body class="theme-default">
+  <!-- Background Layers (pointer-events: none; z-index: 0) -->
+  <div class="bb-molecules"></div>
   <div class="bb-fog"></div>
+  <div class="bb-fog bb-fog-2"></div>
+  <div class="st-rift"></div>
+  <div class="st-scanlines"></div>
   <canvas id="bgCanvas"></canvas>
 
   <div class="app">
@@ -376,7 +529,7 @@
       <div class="topbar-mini">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <span class="pill" id="pillUser">—</span>
-          <span class="pill" id="pillGroup">—</span>
+          <span class="pill"><span class="st-dot"></span><span id="pillGroup">—</span></span>
           <span class="pill" id="pillStreak">Streak: 0</span>
         </div>
         <div style="display:flex; gap:6px;">
@@ -415,7 +568,7 @@
           <div class="progress-title" id="progressPassageName">Passage</div>
           <div class="progress-pct" id="progressPercent">0%</div>
         </div>
-        <div class="progress-sub" id="progressDetail">0 / 0 ta so‘z</div>
+        <div class="progress-sub" id="progressDetail">0 / 0 ta so‘z bajarildi</div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -428,7 +581,7 @@
         <button class="mode-btn" data-mode="odd_one_out" type="button">Odd One Out</button>
       </div>
 
-      <div class="card">
+      <div class="card" id="questionCard">
         <div style="font-size:12px; color:var(--muted);" id="modeLabel">Speed Match</div>
         <div class="target-word" id="targetWord">—</div>
         <div style="font-size:13px; color:var(--muted); margin-bottom:12px;" id="promptHint"></div>
@@ -466,10 +619,11 @@
       locked: false
     };
 
-    /* ================= DYNAMIC THEME & 60FPS CANVAS ================= */
+    /* ================= 60FPS CANVAS & DYNAMIC THEMES ================= */
     const canvas = $("bgCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
+    let bursts = [];
     let currentTheme = "default";
 
     function resizeCanvas() {
@@ -483,6 +637,7 @@
       const g = String(groupName || "").trim().toLowerCase();
       document.body.classList.remove("theme-default", "theme-breaking-bad", "theme-friends-dont-lie");
       particles = [];
+      bursts = [];
 
       if (!g) {
         currentTheme = "default";
@@ -493,39 +648,59 @@
       if (g.includes("breaking") || g === "bb") {
         currentTheme = "bb";
         document.body.classList.add("theme-breaking-bad");
-        for (let i = 0; i < 38; i++) {
+        for (let i = 0; i < 42; i++) {
           particles.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
-            r: Math.random() * 5 + 2,
-            s: Math.random() * 0.9 + 0.35,
-            d: Math.random() * 0.4 - 0.2
+            r: Math.random() * 6 + 2,
+            s: Math.random() * 0.95 + 0.35,
+            d: Math.random() * 0.4 - 0.2,
+            gold: Math.random() > 0.72
           });
         }
       } else {
         currentTheme = "stranger";
         document.body.classList.add("theme-friends-dont-lie");
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 52; i++) {
+          const depth = Math.random(); // 0 = far/small, 1 = close/bright
           particles.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
-            r: Math.random() * 2.6 + 0.8,
-            s: Math.random() * 0.55 + 0.2,
-            d: Math.random() * 0.7 - 0.35
+            r: 0.9 + depth * 2.4,
+            s: 0.22 + depth * 0.65,
+            d: (Math.random() - 0.5) * 0.9,
+            alpha: 0.16 + depth * 0.42
           });
         }
       }
     }
 
+    function spawnBurst(x, y) {
+      const count = currentTheme === "bb" ? 16 : 12;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = Math.random() * 2.8 + 1.2;
+        bursts.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 3.5 + 1.5,
+          life: 1,
+          color: currentTheme === "bb" ? (Math.random() > 0.3 ? "57,255,20" : "244,196,48") : "76,201,240"
+        });
+      }
+    }
+
     function animateBg() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       if (currentTheme === "bb") {
         particles.forEach(p => {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(57, 255, 20, 0.08)";
-          ctx.strokeStyle = "rgba(57, 255, 20, 0.35)";
-          ctx.lineWidth = 1;
+          ctx.fillStyle = p.gold ? "rgba(244, 196, 48, 0.12)" : "rgba(57, 255, 20, 0.09)";
+          ctx.strokeStyle = p.gold ? "rgba(244, 196, 48, 0.42)" : "rgba(57, 255, 20, 0.38)";
+          ctx.lineWidth = 1.1;
           ctx.fill();
           ctx.stroke();
           p.y -= p.s * 1.25;
@@ -536,20 +711,33 @@
         particles.forEach(p => {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255, 60, 75, 0.36)";
+          ctx.fillStyle = `rgba(255, 70, 82, ${p.alpha})`;
           ctx.fill();
-          p.y += p.s * 0.65;
+          p.y += p.s * 0.6;
           p.x += p.d;
           if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
           if (p.x < -10) p.x = canvas.width + 10;
           if (p.x > canvas.width + 10) p.x = -10;
         });
       }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${b.color}, ${b.life})`;
+        ctx.fill();
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life -= 0.035;
+        if (b.life <= 0) bursts.splice(i, 1);
+      }
+
       requestAnimationFrame(animateBg);
     }
     animateBg();
 
-    /* ================= APP HELPERS ================= */
+    /* ================= APP LOGIC ================= */
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -716,17 +904,23 @@
       }
 
       const box = $("optionsBox");
+      const qCard = $("questionCard");
       box.innerHTML = "";
       options.forEach(o => {
         const b = document.createElement("button");
         b.className = "opt";
         b.type = "button";
         b.textContent = o.label;
-        b.onclick = () => {
+        b.onclick = (e) => {
           if (state.locked) return;
           if (o.ok) {
             state.locked = true;
             b.classList.add("ok");
+            qCard.classList.remove("flash-ok");
+            void qCard.offsetWidth;
+            qCard.classList.add("flash-ok");
+            spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+
             state.daily++;
             const arr = state.masteredMap[state.activePassage.id];
             if (!arr.includes(item.word.toLowerCase())) arr.push(item.word.toLowerCase());
@@ -736,7 +930,13 @@
             setTimeout(() => renderQuestion(), 380);
           } else {
             b.classList.add("err");
-            setTimeout(() => b.classList.remove("err"), 400);
+            qCard.classList.remove("shake-err");
+            void qCard.offsetWidth;
+            qCard.classList.add("shake-err");
+            setTimeout(() => {
+              b.classList.remove("err");
+              qCard.classList.remove("shake-err");
+            }, 400);
           }
         };
         box.appendChild(b);
