@@ -23,9 +23,7 @@
       --radius: 16px;
     }
 
-    body.theme-default {
-      background: linear-gradient(180deg, #002b66 0%, #001f4d 100%);
-    }
+    body.theme-default { background: linear-gradient(180deg, #002b66 0%, #001f4d 100%); }
 
     body.theme-breaking-bad {
       --bg: #0d2b1a;
@@ -65,252 +63,59 @@
       overflow-x: hidden;
     }
 
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-    }
-    body.theme-breaking-bad #bgCanvas,
-    body.theme-friends-dont-lie #bgCanvas { opacity: 1; }
+    #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 0.6s ease; }
+    body.theme-breaking-bad #bgCanvas, body.theme-friends-dont-lie #bgCanvas { opacity: 1; }
 
     .bb-molecules {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
       background-image: url("data:image/svg+xml,%3Csvg width='140' height='120' viewBox='0 0 140 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2339ff14' stroke-width='1.2' stroke-opacity='0.14'%3E%3Cpolygon points='35,10 60,24 60,52 35,66 10,52 10,24'/%3E%3Cpolygon points='95,48 120,62 120,90 95,104 70,90 70,62'/%3E%3Cline x1='60' y1='52' x2='70' y2='62'/%3E%3Ccircle cx='35' cy='38' r='11' stroke-opacity='0.09'/%3E%3Ccircle cx='95' cy='76' r='11' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 160px 138px;
-      transition: opacity 0.7s ease;
+      background-size: 160px 138px; transition: opacity 0.7s ease;
     }
     body.theme-breaking-bad .bb-molecules { opacity: 1; }
 
     .bb-fog {
-      position: fixed;
-      left: -25%;
-      right: -25%;
-      bottom: -50px;
-      height: 240px;
+      position: fixed; left: -25%; right: -25%; bottom: -50px; height: 240px;
       background: radial-gradient(ellipse at 50% 80%, rgba(57, 255, 20, 0.24) 0%, rgba(29, 87, 50, 0.16) 45%, transparent 74%);
-      filter: blur(30px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-    .bb-fog-2 {
-      bottom: -30px;
-      height: 190px;
-      background: radial-gradient(ellipse at 30% 85%, rgba(244, 196, 48, 0.16) 0%, rgba(41, 163, 41, 0.14) 50%, transparent 75%);
+      filter: blur(30px); pointer-events: none; z-index: 0; opacity: 0;
     }
     body.theme-breaking-bad .bb-fog { opacity: 1; animation: fogDrift 9s ease-in-out infinite alternate; }
-    body.theme-breaking-bad .bb-fog-2 { opacity: 0.9; animation: fogDrift2 12s ease-in-out infinite alternate; }
-
-    @keyframes fogDrift { 0% { transform: translate(-4%, 12px) scaleX(1); } 100% { transform: translate(4%, -26px) scaleX(1.08); } }
-    @keyframes fogDrift2 { 0% { transform: translate(5%, 8px) scaleX(1.05); } 100% { transform: translate(-5%, -20px) scaleX(0.98); } }
+    @keyframes fogDrift { 0% { transform: translate(-4%, 12px); } 100% { transform: translate(4%, -26px); } }
 
     .st-rift {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(255, 30, 39, 0.24) 0%, transparent 48%),
-        radial-gradient(ellipse at 88% 12%, rgba(76, 201, 240, 0.12) 0%, transparent 42%),
-        radial-gradient(ellipse at 50% 100%, rgba(43, 11, 41, 0.65) 0%, transparent 58%);
-      transition: opacity 0.7s ease;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
+      background: radial-gradient(ellipse at 12% 0%, rgba(255, 30, 39, 0.24) 0%, transparent 48%), radial-gradient(ellipse at 88% 12%, rgba(76, 201, 240, 0.12) 0%, transparent 42%);
     }
     body.theme-friends-dont-lie .st-rift { opacity: 1; animation: riftPulse 7s ease-in-out infinite; }
-    @keyframes riftPulse {
-      0%, 100% { opacity: 0.85; filter: brightness(1); }
-      48% { opacity: 1; filter: brightness(1.38); }
-      50% { opacity: 0.88; filter: brightness(1); }
-      84% { opacity: 1; filter: brightness(1.26); }
-    }
+    @keyframes riftPulse { 0%, 100% { opacity: 0.85; } 48% { opacity: 1; filter: brightness(1.3); } }
 
-    .st-scanlines {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      background: repeating-linear-gradient(to bottom, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 2px, rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px);
-    }
-    body.theme-friends-dont-lie .st-scanlines { opacity: 0.5; }
-
-    .screen-flash {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      opacity: 0;
-    }
-    .screen-flash.hazard {
-      box-shadow: inset 0 0 85px rgba(244, 196, 48, 0.85), inset 0 0 40px rgba(255, 60, 40, 0.75);
-      animation: flashFade 0.45s ease;
-    }
-    .screen-flash.upside {
-      background: rgba(255, 20, 30, 0.14);
-      box-shadow: inset 0 0 90px rgba(255, 30, 39, 0.85);
-      animation: flashFade 0.42s ease;
-    }
+    .screen-flash { position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0; }
+    .screen-flash.hazard { box-shadow: inset 0 0 85px rgba(244, 196, 48, 0.85); animation: flashFade 0.45s ease; }
+    .screen-flash.upside { background: rgba(255, 20, 30, 0.14); box-shadow: inset 0 0 90px rgba(255, 30, 39, 0.85); animation: flashFade 0.42s ease; }
     @keyframes flashFade { 0% { opacity: 1; } 100% { opacity: 0; } }
-
-    .st-lights {
-      display: none;
-      justify-content: space-around;
-      padding: 6px 8px 2px;
-      margin: -6px auto 8px;
-      max-width: 640px;
-      position: relative;
-      z-index: 2;
-    }
-    body.theme-friends-dont-lie .st-lights { display: flex; }
-    .bulb {
-      width: 11px;
-      height: 15px;
-      border-radius: 50% 50% 60% 60%;
-      opacity: 0.35;
-      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .bulb.r { background: #ff2a2a; }
-    .bulb.y { background: #ffd43b; }
-    .bulb.b { background: #4cc9f0; }
-    .bulb.g { background: #38d39f; }
-    .st-lights.party .bulb {
-      opacity: 1;
-      transform: scale(1.2);
-      box-shadow: 0 0 14px currentColor;
-    }
-    .st-lights.party .bulb.r { color: #ff2a2a; }
-    .st-lights.party .bulb.y { color: #ffd43b; }
-    .st-lights.party .bulb.b { color: #4cc9f0; }
-    .st-lights.party .bulb.g { color: #38d39f; }
-
-    .char-reaction {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .char-reaction.show { opacity: 1; transform: translateY(0); }
-    .char-reaction.ok { border-color: var(--ok); }
-    .char-reaction.err { border-color: var(--err); }
-    .char-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      flex-shrink: 0;
-    }
-    .char-name { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .char-quote { font-size: 13.5px; font-weight: 600; color: #fff; }
-
-    .combo-badge {
-      display: none;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #f4c430, #ff6b6b);
-      color: #111;
-      animation: popIn 0.28s ease;
-    }
-    .combo-badge.show { display: inline-flex; }
-    @keyframes popIn { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
-
-    @keyframes shakeErr {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake-err { animation: shakeErr 0.36s ease; }
-
-    @keyframes flashOkBB { 0% { box-shadow: 0 0 0 rgba(57,255,20,0); } 45% { box-shadow: 0 0 32px rgba(57,255,20,0.65); border-color: #39ff14; } 100% { box-shadow: var(--glow); } }
-    @keyframes flashOkST { 0% { box-shadow: 0 0 0 rgba(76,201,240,0); } 45% { box-shadow: 0 0 30px rgba(76,201,240,0.65); border-color: #4cc9f0; } 100% { box-shadow: var(--glow); } }
-    body.theme-breaking-bad .flash-ok { animation: flashOkBB 0.45s ease; }
-    body.theme-friends-dont-lie .flash-ok { animation: flashOkST 0.45s ease; }
 
     .app { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
 
-    .logo-header {
-      text-align: center;
-      padding: 10px 0 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-    .logo-svg { width: 58px; height: 58px; margin: 0 auto 6px; display: block; }
-    .brand { font-size: 25px; font-weight: 800; letter-spacing: 0.06em; margin: 0; }
-    body.theme-friends-dont-lie .brand {
-      font-family: 'Playfair Display', Georgia, serif;
-      letter-spacing: 0.09em;
-      color: #0b050a;
-      -webkit-text-stroke: 1.5px #ff1e27;
-      text-shadow: 0 0 10px rgba(255, 30, 39, 0.9), 0 0 26px rgba(229, 9, 20, 0.55);
-      animation: stFlicker 5.2s infinite;
-    }
-    @keyframes stFlicker {
-      0%, 18%, 20%, 22%, 24%, 53%, 55%, 100% { text-shadow: 0 0 10px rgba(255, 30, 39, 0.9), 0 0 26px rgba(229, 9, 20, 0.55); opacity: 1; }
-      19%, 23%, 54% { text-shadow: 0 0 2px rgba(255, 30, 39, 0.3); opacity: 0.72; }
-    }
-    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+    .logo-header { text-align: center; padding: 10px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .logo-svg { width: 54px; height: 54px; margin: 0 auto 6px; display: block; }
+    .brand { font-size: 24px; font-weight: 800; letter-spacing: 0.06em; margin: 0; }
+    body.theme-friends-dont-lie .brand { font-family: 'Playfair Display', Georgia, serif; color: #0b050a; -webkit-text-stroke: 1.5px #ff1e27; text-shadow: 0 0 14px rgba(255, 30, 39, 0.8); }
+    .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .bb-badges { display: none; justify-content: center; gap: 7px; margin-top: 8px; }
     body.theme-breaking-bad .bb-badges { display: flex; }
-    .el-box {
-      width: 36px; height: 36px; border: 1.5px solid #39ff14;
-      background: linear-gradient(145deg, #1f6032 0%, #091d11 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #fff;
-      box-shadow: 0 0 12px rgba(57, 255, 20, 0.35); position: relative; border-radius: 3px;
-    }
-    .el-box span { position: absolute; top: 2px; left: 3px; font-size: 7px; color: #f4c430; }
-
-    .st-dot {
-      display: none; width: 8px; height: 8px; border-radius: 50%;
-      background: #ff1e27; box-shadow: 0 0 8px #ff1e27; margin-right: 6px;
-      animation: dotBlink 1.6s infinite;
-    }
-    body.theme-friends-dont-lie .st-dot { display: inline-block; }
-    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .el-box { width: 34px; height: 34px; border: 1.5px solid #39ff14; background: #143d22; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; position: relative; border-radius: 3px; }
+    .el-box span { position: absolute; top: 2px; left: 3px; font-size: 6.5px; color: #f4c430; }
 
     .topbar-mini { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-    .pill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; box-shadow: var(--glow); display: inline-flex; align-items: center; }
+    .pill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), var(--glow);
-      backdrop-filter: blur(7px);
-    }
-    body.theme-breaking-bad .card { background-image: linear-gradient(90deg, rgba(57,255,20,0.06) 1px, transparent 1px); background-size: 28px 28px; }
-    body.theme-friends-dont-lie .card { box-shadow: inset 0 0 28px rgba(120, 8, 24, 0.35), 0 10px 28px rgba(0,0,0,0.45), var(--glow); }
-
-    input, textarea { width: 100%; background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; font-family: inherit; }
-    textarea { min-height: 120px; resize: vertical; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.28), var(--glow); backdrop-filter: blur(7px); }
+    input, textarea { width: 100%; background: rgba(255,255,255,0.08); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 15px; font-family: inherit; }
+    textarea { min-height: 110px; resize: vertical; font-size: 13.5px; }
 
     button { cursor: pointer; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; background: var(--surface-2); color: var(--ink); transition: transform 0.12s ease; }
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.46; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; box-shadow: var(--glow); }
 
     .passage-list { display: grid; gap: 10px; }
@@ -324,47 +129,56 @@
     .progress-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .progress-title { font-size: 14px; font-weight: 700; }
     .progress-pct { font-size: 13px; font-weight: 700; color: var(--ok); }
-    body.theme-breaking-bad .progress-pct { color: #f4c430; }
     .progress-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
     .progress-track { height: 9px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ea8ff, var(--ok)); border-radius: 999px; transition: width 0.35s ease; }
-    body.theme-breaking-bad .progress-fill { background: linear-gradient(90deg, #29a329, #39ff14, #f4c430); }
-    body.theme-friends-dont-lie .progress-fill { background: linear-gradient(90deg, #8b0000, #ff1e27, #4cc9f0); }
 
-    .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .mode-btn { padding: 9px 6px; font-size: 12px; }
-    .mode-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .hearts { font-size: 18px; letter-spacing: 2px; }
 
-    .target-word { font-size: 30px; font-weight: 800; margin: 6px 0 8px; letter-spacing: -0.02em; }
-    .options { display: grid; gap: 9px; }
-    .opt { text-align: left; padding: 13px 14px; font-weight: 500; background: rgba(255,255,255,0.06); }
-    .opt.ok { border-color: var(--ok); background: rgba(56,211,159,0.22); color: var(--ok); }
-    body.theme-breaking-bad .opt.ok { border-color: #39ff14; background: rgba(57,255,20,0.18); color: #39ff14; }
-    body.theme-friends-dont-lie .opt.ok { border-color: #4cc9f0; background: rgba(76,201,240,0.18); color: #4cc9f0; }
-    .opt.err { border-color: var(--err); background: rgba(255,107,107,0.22); color: var(--err); }
+    .syn-box { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 8px 0 10px; }
+    .hint-pattern {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f4c430;
+      margin: 8px 0 12px;
+      min-height: 24px;
+    }
+
+    .char-reaction {
+      min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+      border-radius: 12px; background: rgba(0,0,0,0.28); border: 1px solid var(--line);
+      margin-bottom: 12px; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .char-reaction.show { opacity: 1; }
+    .char-reaction.ok { border-color: var(--ok); }
+    .char-reaction.err { border-color: var(--err); }
+    .char-name { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .char-quote { font-size: 13.5px; font-weight: 600; color: #fff; }
+
+    .report-table { display: grid; gap: 7px; margin-top: 10px; max-height: 360px; overflow-y: auto; }
+    .report-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); font-size: 13px; border: 1px solid rgba(255,255,255,0.08); }
+    .report-row.done { border-color: rgba(56, 211, 159, 0.45); }
+    .report-row.miss { opacity: 0.72; }
+
+    @keyframes shakeErr { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .shake-err { animation: shakeErr 0.34s ease; }
 
     .toast { min-height: 20px; font-size: 13px; font-weight: 600; margin-top: 10px; }
     .toast.ok { color: var(--ok); }
     .toast.err { color: var(--err); }
-    .footer { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0.03em; }
+    .footer { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); font-weight: 600; }
     .hidden { display: none; }
-
-    @media (max-width: 520px) { .modes { grid-template-columns: repeat(2, 1fr); } .target-word { font-size: 25px; } }
   </style>
 </head>
 <body class="theme-default">
   <div class="bb-molecules"></div>
   <div class="bb-fog"></div>
-  <div class="bb-fog bb-fog-2"></div>
   <div class="st-rift"></div>
-  <div class="st-scanlines"></div>
   <div id="screenFlash" class="screen-flash"></div>
   <canvas id="bgCanvas"></canvas>
-
-  <div class="st-lights" id="stLights">
-    <div class="bulb r"></div><div class="bulb y"></div><div class="bulb b"></div><div class="bulb g"></div>
-    <div class="bulb r"></div><div class="bulb y"></div><div class="bulb b"></div><div class="bulb g"></div>
-  </div>
 
   <div class="app">
     <div class="logo-header">
@@ -374,13 +188,14 @@
         <path d="M28 42L50 20L72 42" stroke="white" stroke-width="9" stroke-linecap="square"/>
       </svg>
       <h1 class="brand">IELTS UPGRADED</h1>
-      <div class="subtitle">Academic Vocabulary &amp; Passage Practice</div>
+      <div class="subtitle">Active Recall • Typing Practice</div>
       <div class="bb-badges">
         <div class="el-box"><span>35</span>Br</div>
         <div class="el-box"><span>56</span>Ba</div>
       </div>
     </div>
 
+    <!-- LOGIN -->
     <section id="loginCard" class="card">
       <h3 style="margin: 0 0 12px;">Tizimga kirish</h3>
       <input id="studentIdInput" placeholder="Nickname / ID (masalan: Dilafruz)" style="margin-bottom: 10px;" />
@@ -389,43 +204,53 @@
       <div id="loginToast" class="toast err"></div>
     </section>
 
+    <!-- PASSAGES & ADMIN VIEW -->
     <section id="passagesView" class="hidden">
       <div class="topbar-mini">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <span class="pill" id="pillUser">—</span>
-          <span class="pill"><span class="st-dot"></span><span id="pillGroup">—</span></span>
+          <span class="pill" id="pillGroup">—</span>
           <span class="pill" id="pillStreak">Streak: 0</span>
         </div>
         <div style="display:flex; gap:6px;">
-          <button id="soundToggleBtn" type="button" title="Ovoz">🔊</button>
-          <button id="adminToggleBtn" class="hidden" type="button">Admin</button>
+          <button id="adminToggleBtn" class="hidden" type="button">Admin / Natijalar</button>
           <button id="logoutBtn" type="button">Chiqish</button>
         </div>
       </div>
 
-      <div class="card">
-        <h3 style="margin: 0 0 6px;">Passages (Lug‘at to‘plamlari)</h3>
-        <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
-          Har bir passage lug‘ati alohida. Keyingisiga o‘tish uchun oldingisini 100% tugating.
-        </div>
-        <div id="passageList" class="passage-list"></div>
-      </div>
-
+      <!-- ADMIN PANEL (TEACHMAIN / ASSIST) -->
       <section id="adminCard" class="card hidden">
-        <h3 style="margin: 0 0 10px;">Admin — Yangi Passage qo‘shish</h3>
-        <input id="passageTitleInput" placeholder="Passage nomi (masalan: Passage 1 — Digital Reading)" style="margin-bottom: 8px;" />
-        <textarea id="passageTextInput" placeholder="Qisqa izoh yoki abzats (ixtiyoriy)" style="min-height: 70px; margin-bottom: 8px;"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">Topshirganlar ro‘yxati</h3>
+          <button id="refreshReportBtn" type="button">↻ Yangilash</button>
+        </div>
+        <div id="reportSummary" style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Yuklanmoqda...</div>
+        <div id="reportList" class="report-table"></div>
+
+        <hr style="border:0; border-top:1px solid var(--line); margin:16px 0;" />
+
+        <h3 style="margin: 0 0 10px;">Yangi Passage qo‘shish</h3>
+        <input id="passageTitleInput" placeholder="Passage nomi (masalan: Passage 3 — Reading Habits)" style="margin-bottom: 8px;" />
         <div style="font-size:12px; color:var(--ok); margin-bottom:6px; font-weight:600;" id="parsedCountBadge">0 ta so‘z aniqlandi</div>
-        <textarea id="vocabLinesInput" placeholder="Ro‘yxatni tashlang:&#10;1. pacifier - soother, comforter&#10;2. implication - consequence, effect" style="margin-bottom: 10px;"></textarea>
+        <textarea id="vocabLinesInput" placeholder="1. pacifier - soother, comforter&#10;2. implication - consequence, effect" style="margin-bottom: 10px;"></textarea>
         <button id="saveVocabBtn" class="btn-primary" style="width: 100%;" type="button">Passage’ni saqlash</button>
         <div id="adminToast" class="toast"></div>
       </section>
+
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Passages</h3>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+          Har bir kirishda so‘zlarning <b>tasodifiy 30%</b> qismi tushadi. 3 ta jon ❤️ va 3 ta Hint 💡 beriladi.
+        </div>
+        <div id="passageList" class="passage-list"></div>
+      </div>
     </section>
 
+    <!-- TYPING GAME VIEW -->
     <section id="gameView" class="hidden">
       <div class="topbar-mini">
         <button id="backToPassagesBtn" type="button">← Passages’ga qaytish</button>
-        <span id="comboBadge" class="combo-badge">COMBO x0</span>
+        <span class="pill" id="livesPill"><span class="hearts" id="heartsDisplay">❤️❤️❤️</span></span>
       </div>
 
       <div class="progress-wrap">
@@ -433,36 +258,37 @@
           <div class="progress-title" id="progressPassageName">Passage</div>
           <div class="progress-pct" id="progressPercent">0%</div>
         </div>
-        <div class="progress-sub" id="progressDetail">0 / 0 ta so‘z bajarildi</div>
+        <div class="progress-sub" id="progressDetail">0 / 0 ta so‘z (30% to‘plam)</div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
 
       <div id="charReaction" class="char-reaction">
-        <div class="char-icon" id="charIcon">💬</div>
+        <div id="charIcon" style="font-size:18px;">💬</div>
         <div>
           <div class="char-name" id="charName">—</div>
           <div class="char-quote" id="charQuote">—</div>
         </div>
       </div>
 
-      <div class="modes">
-        <button class="mode-btn active" data-mode="speed" type="button">Speed Match</button>
-        <button class="mode-btn" data-mode="paraphrase" type="button">Paraphrase</button>
-        <button class="mode-btn" data-mode="synonyms" type="button">Synonyms</button>
-        <button class="mode-btn" data-mode="odd_one_out" type="button">Odd One Out</button>
-      </div>
-
       <div class="card" id="questionCard">
-        <div style="font-size:12px; color:var(--muted);" id="modeLabel">Speed Match</div>
-        <div class="target-word" id="targetWord">—</div>
-        <div style="font-size:13px; color:var(--muted); margin-bottom:12px;" id="promptHint"></div>
-        <div class="options" id="optionsBox"></div>
+        <div style="font-size:12px; color:var(--muted);">Sinonim / Ma’noga mos asosiy so‘zni yozing:</div>
+        <div class="syn-box" id="targetSynonyms">—</div>
+        <div class="hint-pattern" id="hintPattern"></div>
+
+        <input id="answerInput" placeholder="So‘zni yozing..." autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-bottom:10px;" />
+
+        <div style="display:flex; gap:8px;">
+          <button id="checkBtn" class="btn-primary" style="flex:2;" type="button">Tekshirish</button>
+          <button id="hintBtn" style="flex:1;" type="button">💡 Hint (3)</button>
+        </div>
+
         <div id="gameToast" class="toast"></div>
       </div>
 
-      <button id="submitBtn" class="btn-primary" style="width:100%;" type="button">Kunlik natijani yuborish</button>
+      <button id="restartBtn" class="btn-primary hidden" style="width:100%; margin-bottom:10px;" type="button">Qayta boshlash (yangi 30%)</button>
+      <button id="submitBtn" class="btn-primary hidden" style="width:100%;" type="button">Natijani yuborish</button>
     </section>
 
     <div class="footer">@Samandar_Normuminov</div>
@@ -474,153 +300,63 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.requestFullscreen) {
-        try { tg.requestFullscreen(); } catch (e) {}
-      }
-      if (tg.setHeaderColor) {
-        try { tg.setHeaderColor("#002b66"); } catch (e) {}
-      }
-      if (tg.setBackgroundColor) {
-        try { tg.setBackgroundColor("#002b66"); } catch (e) {}
-      }
+      if (tg.requestFullscreen) try { tg.requestFullscreen(); } catch (e) {}
+      if (tg.setHeaderColor) try { tg.setHeaderColor("#002b66"); } catch (e) {}
+      if (tg.setBackgroundColor) try { tg.setBackgroundColor("#002b66"); } catch (e) {}
     }
 
     const $ = id => document.getElementById(id);
 
     const state = {
-      student_id: "", name: "", group_name: "",
-      streak: 0, daily: 0, combo: 0, soundOn: true,
+      student_id: "", name: "", group_name: "", streak: 0, daily: 0,
       passages: [], completedPassages: [], activePassage: null,
-      words: [], masteredMap: {}, queue: [], currentItem: null,
-      mode: "speed", locked: false
+      sessionWords: [], currentIndex: 0, lives: 3, hintsLeft: 3,
+      hintRevealedCount: 0, correctCount: 0, gameOver: false
     };
 
     const REACTIONS = {
       bb: {
-        ok: [
-          { icon: "🕶️", name: "Heisenberg", quote: "Say my name!" },
-          { icon: "🧪", name: "Jesse", quote: "Yeah, science!" },
-          { icon: "💎", name: "Heisenberg", quote: "Spot on. Pure quality." },
-          { icon: "🔥", name: "Jesse", quote: "Nailed it! Keep going." }
-        ],
-        err: [
-          { icon: "👔", name: "Gus Fring", quote: "Not up to our standards." },
-          { icon: "🕶️", name: "Heisenberg", quote: "Apply yourself!" },
-          { icon: "⚠️", name: "Lab Alert", quote: "Almost there — check again." }
-        ],
+        ok: [{ icon: "🕶️", name: "Heisenberg", quote: "Say my name!" }, { icon: "🧪", name: "Jesse", quote: "Yeah, science!" }],
+        err: [{ icon: "👔", name: "Gus Fring", quote: "Not up to our standards." }, { icon: "⚠️", name: "Heisenberg", quote: "Apply yourself!" }],
         done: { icon: "💎", name: "Heisenberg", quote: "99.1% PURE VOCABULARY!" }
       },
       stranger: {
-        ok: [
-          { icon: "🧇", name: "Eleven", quote: "Friends don't lie. You got it!" },
-          { icon: "🧢", name: "Dustin", quote: "Boom! You're crushing it!" },
-          { icon: "⚡", name: "Eleven", quote: "Totally awesome!" },
-          { icon: "🚲", name: "Dustin", quote: "Code red — pure genius!" }
-        ],
-        err: [
-          { icon: "☕", name: "Hopper", quote: "Focus up and try again." },
-          { icon: "🌀", name: "Upside Down", quote: "Vecna caught that slip!" },
-          { icon: "📻", name: "Dustin", quote: "Over! Give it another shot." }
-        ],
+        ok: [{ icon: "🧇", name: "Eleven", quote: "Friends don't lie. You got it!" }, { icon: "🧢", name: "Dustin", quote: "Boom! Nailed it!" }],
+        err: [{ icon: "☕", name: "Hopper", quote: "Focus up and try again." }, { icon: "🌀", name: "Upside Down", quote: "Careful — lost a heart!" }],
         done: { icon: "✨", name: "Hawkins Squad", quote: "PORTAL CLOSED! Hawkins is safe." }
       }
     };
 
-    function showReaction(type, customObj = null) {
-      const themeKey = currentTheme === "bb" ? "bb" : "stranger";
-      const obj = customObj || (() => {
-        const list = REACTIONS[themeKey][type] || [];
-        return list[Math.floor(Math.random() * list.length)];
-      })();
-      if (!obj) return;
+    function showReaction(type, custom = null) {
+      const k = currentTheme === "bb" ? "bb" : "stranger";
+      const obj = custom || REACTIONS[k][type][Math.floor(Math.random() * REACTIONS[k][type].length)];
       $("charIcon").textContent = obj.icon;
       $("charName").textContent = obj.name;
       $("charQuote").textContent = obj.quote;
-      const box = $("charReaction");
-      box.className = `char-reaction show ${type === "done" ? "ok" : type}`;
+      $("charReaction").className = `char-reaction show ${type === "done" ? "ok" : type}`;
     }
 
-    let audioCtx = null;
-    function playTone(isOk) {
-      if (!state.soundOn) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.type = currentTheme === "bb" ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(isOk ? 520 : 190, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(isOk ? 820 : 120, audioCtx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.17);
-      } catch {}
-    }
+    function haptic(type) { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(type); } catch {} }
 
-    function haptic(type) {
-      try {
-        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(type);
-      } catch {}
-    }
-
-    $("soundToggleBtn").onclick = () => {
-      state.soundOn = !state.soundOn;
-      $("soundToggleBtn").textContent = state.soundOn ? "🔊" : "🔇";
-    };
-
-    const canvas = $("bgCanvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    let bursts = [];
-    let currentTheme = "default";
-
+    /* ================= 60FPS CANVAS & THEMES ================= */
+    const canvas = $("bgCanvas"), ctx = canvas.getContext("2d");
+    let particles = [], currentTheme = "default";
     function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas); resizeCanvas();
 
     function applyGroupTheme(groupName) {
       const g = String(groupName || "").trim().toLowerCase();
       document.body.classList.remove("theme-default", "theme-breaking-bad", "theme-friends-dont-lie");
-      particles = []; bursts = [];
-      if (!g) {
-        currentTheme = "default";
-        document.body.classList.add("theme-default");
-        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#002b66"); } catch (e) {}
-        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#002b66"); } catch (e) {}
-        return;
-      }
+      particles = [];
+      if (!g) { currentTheme = "default"; document.body.classList.add("theme-default"); return; }
       if (g.includes("breaking") || g === "bb") {
-        currentTheme = "bb";
-        document.body.classList.add("theme-breaking-bad");
-        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0d2b1a"); } catch (e) {}
-        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#0d2b1a"); } catch (e) {}
-        for (let i = 0; i < 40; i++) {
-          particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 6 + 2, s: Math.random() * 0.95 + 0.35, d: Math.random() * 0.4 - 0.2, gold: Math.random() > 0.72 });
-        }
+        currentTheme = "bb"; document.body.classList.add("theme-breaking-bad");
+        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0d2b1a"); } catch {}
+        for (let i = 0; i < 36; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 5 + 2, s: Math.random() * 0.9 + 0.3 });
       } else {
-        currentTheme = "stranger";
-        document.body.classList.add("theme-friends-dont-lie");
-        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0b050a"); } catch (e) {}
-        if (tg && tg.setBackgroundColor) try { tg.setBackgroundColor("#0b050a"); } catch (e) {}
-        for (let i = 0; i < 50; i++) {
-          const depth = Math.random();
-          particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: 0.9 + depth * 2.4, s: 0.22 + depth * 0.65, d: (Math.random() - 0.5) * 0.9, alpha: 0.16 + depth * 0.42 });
-        }
-      }
-    }
-
-    function spawnBurst(x, y) {
-      const count = currentTheme === "bb" ? 18 : 14;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-        const speed = Math.random() * 3 + 1.2;
-        bursts.push({
-          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          r: Math.random() * 3.8 + 1.5, life: 1,
-          color: currentTheme === "bb" ? (Math.random() > 0.3 ? "57,255,20" : "76,201,240") : "76,201,240"
-        });
+        currentTheme = "stranger"; document.body.classList.add("theme-friends-dont-lie");
+        if (tg && tg.setHeaderColor) try { tg.setHeaderColor("#0b050a"); } catch {}
+        for (let i = 0; i < 44; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.4 + 0.8, s: Math.random() * 0.55 + 0.2, d: (Math.random() - 0.5) * 0.7 });
       }
     }
 
@@ -629,163 +365,228 @@
       if (currentTheme === "bb") {
         particles.forEach(p => {
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold ? "rgba(244,196,48,0.12)" : "rgba(57,255,20,0.09)";
-          ctx.strokeStyle = p.gold ? "rgba(244,196,48,0.42)" : "rgba(57,255,20,0.38)";
-          ctx.lineWidth = 1.1; ctx.fill(); ctx.stroke();
-          p.y -= p.s * 1.25; p.x += p.d;
+          ctx.strokeStyle = "rgba(57,255,20,0.35)"; ctx.fillStyle = "rgba(57,255,20,0.08)";
+          ctx.fill(); ctx.stroke(); p.y -= p.s;
           if (p.y < -12) { p.y = canvas.height + 12; p.x = Math.random() * canvas.width; }
         });
       } else if (currentTheme === "stranger") {
         particles.forEach(p => {
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 70, 82, ${p.alpha})`; ctx.fill();
+          ctx.fillStyle = "rgba(255,70,82,0.35)"; ctx.fill();
           p.y += p.s * 0.6; p.x += p.d;
           if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
-          if (p.x < -10) p.x = canvas.width + 10; if (p.x > canvas.width + 10) p.x = -10;
         });
-      }
-      for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${b.color}, ${b.life})`; ctx.fill();
-        b.x += b.vx; b.y += b.vy; b.life -= 0.035;
-        if (b.life <= 0) bursts.splice(i, 1);
       }
       requestAnimationFrame(animateBg);
     }
     animateBg();
 
+    /* ================= HELPERS ================= */
     function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function shuffle(arr) { const c = [...arr]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
-    function parseSmartVocab(rawText) {
-      return rawText.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+    function parseSmartVocab(raw) {
+      return raw.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
         const cleaned = line.replace(/^\d+[\.\)\s]+/, "").trim();
         const m = cleaned.match(/^(.+?)\s*[-–—]\s*(.+)$/);
         if (!m) return null;
         const word = m[1].trim(), syn = m[2].trim();
-        return word && syn ? { word, pos: "focus", meaning_uz: syn, synonym_en: syn, paraphrase: `Match: "${syn}"` } : null;
+        return word && syn ? { word, pos: "focus", meaning_uz: syn, synonym_en: syn } : null;
       }).filter(Boolean);
     }
     async function apiGet(params) { return (await fetch(`${API_URL}?${new URLSearchParams(params)}`)).json(); }
     async function apiPost(payload) { return (await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })).json(); }
-    function saveLocal() { if (!state.student_id) return; localStorage.setItem(`iu_state_${state.student_id}`, JSON.stringify({ completedPassages: state.completedPassages, masteredMap: state.masteredMap, daily: state.daily, streak: state.streak })); }
-    function loadLocal(id) { try { return JSON.parse(localStorage.getItem(`iu_state_${id}`) || "{}"); } catch { return {}; } }
 
+    /* ================= ADMIN REPORT ================= */
+    async function loadAdminReport() {
+      $("reportSummary").textContent = "Yuklanmoqda...";
+      $("reportList").innerHTML = "";
+      try {
+        const res = await apiGet({ action: "get_admin_report" });
+        const list = (res && res.students) || [];
+        const doneCount = list.filter(s => s.submitted_today).length;
+        $("reportSummary").textContent = `Topshirgan: ${doneCount} / ${list.length} ta o‘quvchi`;
+
+        list.sort((a, b) => Number(b.submitted_today) - Number(a.submitted_today) || b.daily - a.daily);
+        list.forEach(s => {
+          const row = document.createElement("div");
+          row.className = `report-row ${s.submitted_today ? "done" : "miss"}`;
+          row.innerHTML = `
+            <div>
+              <b>${s.submitted_today ? "✅" : "⏳"} ${s.name}</b>
+              <div style="font-size:11px; color:var(--muted);">${s.group_name}</div>
+            </div>
+            <div style="text-align:right; font-weight:700;">
+              ${s.daily} ta / ball
+            </div>
+          `;
+          $("reportList").appendChild(row);
+        });
+      } catch {
+        $("reportSummary").textContent = "Hisobotni yuklashda xato!";
+      }
+    }
+
+    /* ================= PASSAGES & 30% TYPING GAME ================= */
     function renderPassages() {
       const list = $("passageList"); list.innerHTML = "";
-      if (!state.passages.length) { list.innerHTML = `<div style="color:var(--muted); font-size:13px;">Hozircha passage qo‘shilmagan. Admin’dan qo‘shing.</div>`; return; }
+      if (!state.passages.length) { list.innerHTML = `<div style="color:var(--muted); font-size:13px;">Hozircha passage qo‘shilmagan.</div>`; return; }
       const isAdmin = state.student_id === "TEACHMAIN" || state.student_id === "ASSIST";
       state.passages.forEach((p, idx) => {
         const isDone = state.completedPassages.includes(p.id);
         const prevDone = idx === 0 || state.completedPassages.includes(state.passages[idx - 1].id);
         const unlocked = isAdmin || prevDone || isDone;
-        const masteredCount = (state.masteredMap[p.id] || []).length;
-        const pct = p.words.length ? Math.round((masteredCount / p.words.length) * 100) : 0;
+        const count30 = Math.max(1, Math.round(p.words.length * 0.3));
         const div = document.createElement("div");
         div.className = `passage-item ${isDone ? "done" : ""} ${!unlocked ? "locked" : ""}`;
-        div.innerHTML = `<div><div class="p-title">${isDone ? "✅ " : !unlocked ? "🔒 " : "📖 "}${p.title}</div><div class="p-meta">${masteredCount} / ${p.words.length} so‘z · ${pct}%</div></div><button type="button" ${!unlocked ? "disabled" : ""} class="${unlocked ? "btn-primary" : ""}">${isDone ? "Qayta" : unlocked ? "Kirish" : "Qulflangan"}</button>`;
-        if (unlocked) div.querySelector("button").onclick = () => openPassage(p);
+        div.innerHTML = `<div><div class="p-title">${isDone ? "✅ " : !unlocked ? "🔒 " : "📖 "}${p.title}</div><div class="p-meta">Jami: ${p.words.length} · Sizga tushadi: ${count30} ta (30%)</div></div><button type="button" ${!unlocked ? "disabled" : ""} class="${unlocked ? "btn-primary" : ""}">${isDone ? "Qayta" : unlocked ? "Boshlash" : "Qulflangan"}</button>`;
+        if (unlocked) div.querySelector("button").onclick = () => startSession(p);
         list.appendChild(div);
       });
     }
 
-    function openPassage(p) {
-      state.activePassage = p; state.words = p.words; state.combo = 0;
-      if (!state.masteredMap[p.id]) state.masteredMap[p.id] = [];
-      $("passagesView").classList.add("hidden"); $("gameView").classList.remove("hidden");
+    function startSession(p) {
+      state.activePassage = p;
+      const takeCount = Math.max(1, Math.round(p.words.length * 0.3));
+      state.sessionWords = shuffle(p.words).slice(0, takeCount);
+      state.currentIndex = 0;
+      state.lives = 3;
+      state.hintsLeft = 3;
+      state.hintRevealedCount = 0;
+      state.correctCount = 0;
+      state.gameOver = false;
+
+      $("passagesView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      $("restartBtn").classList.add("hidden");
+      $("submitBtn").classList.add("hidden");
+      $("checkBtn").disabled = false;
+      $("answerInput").disabled = false;
       $("charReaction").className = "char-reaction";
-      $("comboBadge").classList.remove("show");
-      rebuildQueue(); renderQuestion();
+      renderCurrentWord();
     }
 
-    function rebuildQueue() {
-      const done = state.masteredMap[state.activePassage.id] || [];
-      const rem = state.words.filter(w => !done.includes(w.word.toLowerCase()));
-      state.queue = shuffle(rem.length ? rem : [...state.words]);
-    }
+    function updateHUD() {
+      $("heartsDisplay").textContent = "❤️".repeat(Math.max(0, state.lives)) + "🖤".repeat(Math.max(0, 3 - state.lives));
+      $("hintBtn").textContent = `💡 Hint (${state.hintsLeft})`;
+      $("hintBtn").disabled = state.hintsLeft <= 0 || state.gameOver;
 
-    function updateProgress() {
-      const doneArr = state.masteredMap[state.activePassage.id] || [];
-      const total = state.words.length, done = Math.min(doneArr.length, total);
+      const total = state.sessionWords.length;
+      const done = state.currentIndex;
       const pct = total ? Math.round((done / total) * 100) : 0;
       $("progressPassageName").textContent = state.activePassage.title;
-      $("progressPercent").textContent = currentTheme === "bb" ? `Purity: ${pct}%` : `${pct}%`;
-      $("progressDetail").textContent = `${done} / ${total} ta so‘z bajarildi`;
+      $("progressPercent").textContent = `${pct}%`;
+      $("progressDetail").textContent = `${done} / ${total} ta so‘z (30% random to‘plam)`;
       $("progressFill").style.width = `${pct}%`;
+    }
 
-      if (total > 0 && done >= total && !state.completedPassages.includes(state.activePassage.id)) {
-        state.completedPassages.push(state.activePassage.id);
-        saveLocal();
-        const doneObj = REACTIONS[currentTheme === "bb" ? "bb" : "stranger"].done;
-        showReaction("done", doneObj);
-        $("gameToast").textContent = "🎉 Passage 100% tugatildi! Keyingi passage ochildi.";
+    function renderHintMask(word, revealCount) {
+      const clean = word.trim();
+      return clean.split("").map((ch, idx) => {
+        if (ch === " " || ch === "-") return ch;
+        return idx < revealCount ? ch : "_";
+      }).join(" ");
+    }
+
+    function renderCurrentWord() {
+      updateHUD();
+      $("gameToast").textContent = "";
+      if (state.currentIndex >= state.sessionWords.length) {
+        state.gameOver = true;
+        $("targetSynonyms").textContent = "🎉 Barchasi tugatildi!";
+        $("hintPattern").textContent = "";
+        $("answerInput").disabled = true;
+        $("checkBtn").disabled = true;
+        $("hintBtn").disabled = true;
+        $("submitBtn").classList.remove("hidden");
+        if (!state.completedPassages.includes(state.activePassage.id)) {
+          state.completedPassages.push(state.activePassage.id);
+        }
+        showReaction("done");
+        return;
+      }
+
+      const item = state.sessionWords[state.currentIndex];
+      state.hintRevealedCount = 0;
+      $("targetSynonyms").textContent = item.synonym_en || item.meaning_uz;
+      $("hintPattern").textContent = renderHintMask(item.word, 0);
+      $("answerInput").value = "";
+      $("answerInput").focus();
+    }
+
+    $("hintBtn").onclick = () => {
+      if (state.hintsLeft <= 0 || state.gameOver) return;
+      const item = state.sessionWords[state.currentIndex];
+      state.hintsLeft--;
+      state.hintRevealedCount = Math.min(item.word.length, state.hintRevealedCount + 2);
+      $("hintPattern").textContent = renderHintMask(item.word, state.hintRevealedCount);
+      updateHUD();
+    };
+
+    function checkAnswer() {
+      if (state.gameOver) return;
+      const item = state.sessionWords[state.currentIndex];
+      const typed = $("answerInput").value.trim().toLowerCase();
+      const target = item.word.trim().toLowerCase();
+      if (!typed) return;
+
+      if (typed === target) {
+        haptic("success");
+        showReaction("ok");
+        state.correctCount++;
+        state.daily++;
+        state.currentIndex++;
+        $("gameToast").textContent = `✅ To‘g‘ri! (${item.word})`;
         $("gameToast").className = "toast ok";
-        apiPost({ action: "save_progress", student_id: state.student_id, name: state.name, group_name: state.group_name, streak: state.streak, daily: state.daily, submitted_today: false, state: { completedPassages: state.completedPassages, masteredMap: state.masteredMap } }).catch(() => {});
-      }
-    }
-
-    function renderQuestion() {
-      if (!state.queue.length) rebuildQueue();
-      const item = state.queue[0]; state.currentItem = item; state.locked = false; $("gameToast").textContent = "";
-      const syns = String(item.synonym_en || "").split(",").map(s => s.trim()).filter(Boolean);
-      let activeMode = state.mode;
-      if (activeMode === "odd_one_out" && syns.length < 3) activeMode = "speed";
-      let options = [];
-
-      if (activeMode === "speed" || activeMode === "synonyms") {
-        $("modeLabel").textContent = activeMode === "speed" ? "Speed Match" : "Synonyms";
-        $("targetWord").textContent = item.word;
-        $("promptHint").textContent = "To‘g‘ri sinonim / ma’noni tanlang:";
-        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
-        options = shuffle([item, ...others]).map(w => ({ label: w.synonym_en || w.meaning_uz, ok: w.word === item.word }));
-      } else if (activeMode === "paraphrase") {
-        $("modeLabel").textContent = "Paraphrase";
-        $("targetWord").textContent = item.synonym_en || item.meaning_uz;
-        $("promptHint").textContent = "Yuqoridagi izohga mos FOCUS so‘zni tanlang:";
-        const others = shuffle(state.words.filter(w => w.word !== item.word)).slice(0, 3);
-        options = shuffle([item, ...others]).map(w => ({ label: w.word, ok: w.word === item.word }));
+        setTimeout(() => renderCurrentWord(), 550);
       } else {
-        $("modeLabel").textContent = "Odd One Out";
-        $("targetWord").textContent = item.word;
-        $("promptHint").textContent = "Qaysi so‘z sinonim EMAS?";
-        const valid = syns.slice(0, 3);
-        const odd = shuffle(state.words.filter(w => w.word !== item.word))[0]?.word || "other";
-        options = shuffle([...valid.map(l => ({ label: l, ok: false })), { label: odd, ok: true }]);
-      }
+        haptic("error");
+        showReaction("err");
+        state.lives--;
+        const sf = $("screenFlash");
+        sf.className = `screen-flash ${currentTheme === "bb" ? "hazard" : "upside"}`;
+        setTimeout(() => sf.className = "screen-flash", 450);
 
-      const box = $("optionsBox"), qCard = $("questionCard"); box.innerHTML = "";
-      options.forEach(o => {
-        const b = document.createElement("button"); b.className = "opt"; b.type = "button"; b.textContent = o.label;
-        b.onclick = (e) => {
-          if (state.locked) return;
-          if (o.ok) {
-            state.locked = true; b.classList.add("ok");
-            state.combo++; state.daily++;
-            haptic("success"); playTone(true);
-            showReaction("ok");
-            if (state.combo >= 3) { $("comboBadge").textContent = `COMBO x${state.combo}`; $("comboBadge").classList.add("show"); }
-            if (currentTheme === "stranger") { $("stLights").classList.add("party"); setTimeout(() => $("stLights").classList.remove("party"), 650); }
-            qCard.classList.remove("flash-ok"); void qCard.offsetWidth; qCard.classList.add("flash-ok");
-            spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
-            const arr = state.masteredMap[state.activePassage.id];
-            if (!arr.includes(item.word.toLowerCase())) arr.push(item.word.toLowerCase());
-            state.queue.shift(); saveLocal(); updateProgress();
-            setTimeout(() => renderQuestion(), 520);
-          } else {
-            state.combo = 0; $("comboBadge").classList.remove("show");
-            b.classList.add("err"); haptic("error"); playTone(false);
-            showReaction("err");
-            const sf = $("screenFlash"); sf.className = `screen-flash ${currentTheme === "bb" ? "hazard" : "upside"}`;
-            setTimeout(() => sf.className = "screen-flash", 460);
-            qCard.classList.remove("shake-err"); void qCard.offsetWidth; qCard.classList.add("shake-err");
-            setTimeout(() => { b.classList.remove("err"); qCard.classList.remove("shake-err"); }, 420);
-          }
-        };
-        box.appendChild(b);
-      });
-      updateProgress();
+        const qCard = $("questionCard");
+        qCard.classList.remove("shake-err"); void qCard.offsetWidth; qCard.classList.add("shake-err");
+
+        if (state.lives <= 0) {
+          state.gameOver = true;
+          $("answerInput").disabled = true;
+          $("checkBtn").disabled = true;
+          $("hintBtn").disabled = true;
+          $("restartBtn").classList.remove("hidden");
+          $("gameToast").textContent = `💔 Jonlar tugadi! To‘g‘ri javob: "${item.word}"`;
+          $("gameToast").className = "toast err";
+        } else {
+          $("gameToast").textContent = `❌ Noto‘g‘ri! ${state.lives} ta jon qoldi.`;
+          $("gameToast").className = "toast err";
+        }
+        updateHUD();
+      }
     }
 
+    $("checkBtn").onclick = checkAnswer;
+    $("answerInput").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
+    $("restartBtn").onclick = () => startSession(state.activePassage);
+
+    $("submitBtn").onclick = async () => {
+      if (state.streak === 0) state.streak = 1;
+      await apiPost({
+        action: "save_progress",
+        student_id: state.student_id,
+        name: state.name,
+        group_name: state.group_name,
+        streak: state.streak,
+        daily: state.daily,
+        submitted_today: true,
+        state: { completedPassages: state.completedPassages }
+      });
+      $("gameToast").textContent = "✅ Natija ustozga yuborildi!";
+      $("gameToast").className = "toast ok";
+      $("submitBtn").disabled = true;
+    };
+
+    /* ================= LOGIN & NAVIGATION ================= */
     $("loginBtn").onclick = async () => {
       const id = $("studentIdInput").value.trim(), pw = $("studentPasswordInput").value.trim();
       if (!id || !pw) { $("loginToast").textContent = "ID va parolni kiriting!"; return; }
@@ -794,40 +595,58 @@
         const res = await apiGet({ action: "verify_student", student_id: id, password: pw });
         if (!res || !res.allowed) { $("loginToast").textContent = "ID yoki parol noto‘g‘ri!"; return; }
         state.student_id = res.student_id; state.name = res.name; state.group_name = res.group_name;
+        state.streak = Number(res.streak || 0); state.daily = Number(res.daily || 0);
+        state.completedPassages = (res.state && res.state.completedPassages) || [];
         applyGroupTheme(state.group_name);
-        const loc = loadLocal(state.student_id), srv = res.state || {};
-        state.completedPassages = Array.from(new Set([...(loc.completedPassages || []), ...(srv.completedPassages || [])]));
-        state.masteredMap = Object.assign({}, srv.masteredMap || {}, loc.masteredMap || {});
-        state.daily = Math.max(Number(loc.daily || 0), Number(res.daily || 0));
-        state.streak = Math.max(Number(loc.streak || 0), Number(res.streak || 0));
-        $("pillUser").textContent = state.name; $("pillGroup").textContent = state.group_name; $("pillStreak").textContent = `Streak: ${state.streak}`;
-        if (state.student_id === "TEACHMAIN" || state.student_id === "ASSIST") $("adminToggleBtn").classList.remove("hidden");
+
+        $("pillUser").textContent = state.name;
+        $("pillGroup").textContent = state.group_name;
+        $("pillStreak").textContent = `Streak: ${state.streak}`;
+
+        if (state.student_id === "TEACHMAIN" || state.student_id === "ASSIST") {
+          $("adminToggleBtn").classList.remove("hidden");
+        }
+
         const pRes = await apiGet({ action: "get_passages" });
         state.passages = (pRes && pRes.passages) || [];
-        $("loginCard").classList.add("hidden"); $("passagesView").classList.remove("hidden");
+        $("loginCard").classList.add("hidden");
+        $("passagesView").classList.remove("hidden");
         renderPassages();
-      } catch { $("loginToast").textContent = "Server bilan ulanishda xato!"; }
-      finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Davom etish"; }
+      } catch {
+        $("loginToast").textContent = "Server bilan ulanishda xato!";
+      } finally {
+        $("loginBtn").disabled = false; $("loginBtn").textContent = "Davom etish";
+      }
     };
 
     $("logoutBtn").onclick = () => { applyGroupTheme(""); location.reload(); };
-    $("backToPassagesBtn").onclick = () => { $("gameView").classList.add("hidden"); $("passagesView").classList.remove("hidden"); renderPassages(); };
-    document.querySelectorAll(".mode-btn").forEach(b => {
-      b.onclick = () => { document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.mode = b.dataset.mode; renderQuestion(); };
-    });
-    $("submitBtn").onclick = async () => {
-      if (state.streak === 0) state.streak = 1; saveLocal();
-      await apiPost({ action: "save_progress", student_id: state.student_id, name: state.name, group_name: state.group_name, streak: state.streak, daily: state.daily, submitted_today: true, state: { completedPassages: state.completedPassages, masteredMap: state.masteredMap } });
-      $("gameToast").textContent = "Natija yuborildi!"; $("gameToast").className = "toast ok";
+    $("backToPassagesBtn").onclick = () => {
+      $("gameView").classList.add("hidden");
+      $("passagesView").classList.remove("hidden");
+      $("submitBtn").disabled = false;
+      renderPassages();
     };
-    $("adminToggleBtn").onclick = () => $("adminCard").classList.toggle("hidden");
-    $("vocabLinesInput").oninput = () => { $("parsedCountBadge").textContent = `${parseSmartVocab($("vocabLinesInput").value).length} ta so‘z aniqlandi`; };
+
+    $("adminToggleBtn").onclick = () => {
+      $("adminCard").classList.toggle("hidden");
+      if (!$("adminCard").classList.contains("hidden")) loadAdminReport();
+    };
+    $("refreshReportBtn").onclick = loadAdminReport;
+
+    $("vocabLinesInput").oninput = () => {
+      $("parsedCountBadge").textContent = `${parseSmartVocab($("vocabLinesInput").value).length} ta so‘z aniqlandi`;
+    };
     $("saveVocabBtn").onclick = async () => {
       const title = $("passageTitleInput").value.trim() || `Passage ${state.passages.length + 1}`;
       const words = parseSmartVocab($("vocabLinesInput").value);
       if (words.length < 4) { $("adminToast").textContent = "Kamida 4 ta so‘z kiriting"; $("adminToast").className = "toast err"; return; }
-      const res = await apiPost({ action: "add_vocab_pack", day: todayKey(), title, text: $("passageTextInput").value.trim(), words });
-      if (res && res.ok) { $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z!`; $("adminToast").className = "toast ok"; const pRes = await apiGet({ action: "get_passages" }); state.passages = (pRes && pRes.passages) || []; renderPassages(); }
+      const res = await apiPost({ action: "add_vocab_pack", day: todayKey(), title, words });
+      if (res && res.ok) {
+        $("adminToast").textContent = `Saqlandi: ${words.length} ta so‘z!`; $("adminToast").className = "toast ok";
+        const pRes = await apiGet({ action: "get_passages" });
+        state.passages = (pRes && pRes.passages) || [];
+        renderPassages();
+      }
     };
   </script>
 </body>
